@@ -1,0 +1,204 @@
+# FR3 specification for the torque server: Franka Research 3 + Franka Hand, robot base frame (libfranka O),
+# SI units (m, s, rad, N, N m, kg). Read by the 1 kHz server; HACS's Python side reads its joint limits, the decision
+# clock, the network ports and the joint episode's limits (hacs/real/torque_server.py). Every value names its source.
+#
+# Sources
+#   HERMES  hermes/robots/franka.py and sets.py: the kinematics and collision geometry. HERMES's JOINT_LIMITS is the
+#           Panda (FER) table, NOT the FR3's: the FR3 limits below replace it.
+#   SPEC    frankarobotics.github.io/docs/robot_specifications.html, "Limits for Franka Research 3 (FR3)" (AUDIT: the
+#           row-by-row audit of these limits against that page, 2026-11-23).
+#   LAB     the lab's FR3 cell: its hardware and its earlier working torque server's settings (verified on the robot
+#           2026-11-11).
+#   CTRL    the simulated operational-space controller the server's OSC was ported from; its 100 Hz profile
+#           ("100hz_1khz": 10 ms decisions, 1 ms torque hold).
+#   REFDEP  a proposed deployment configuration of that controller (never run).
+
+robot:
+  model: fr3
+  ip: 192.168.3.200                 # LAB robot IP (FCI; one libfranka client at a time)
+  server_version: 10                # LAB
+  libfranka: "0.20.4"               # LAB: from ROS Humble, /opt/ros/humble/{include,lib/x86_64-linux-gnu}
+  realtime:
+    priority: 80                    # LAB realtime priority (SCHED_FIFO; user in `realtime`, rtprio 99)
+    ignore_rt_kernel: true          # LAB: kernel 6.8 lowlatency, not PREEMPT_RT → libfranka RealtimeConfig::kIgnore
+    lock_memory: true               # LAB: mlockall in real mode
+    cpu: -1                         # pin the 1 kHz thread to this CPU (-1: no pinning)
+
+kinematics:                         # HERMES franka.py: modified (Craig) DH; equal to SPEC's FR3 table (AUDIT "Robot model")
+  dh_a_d_alpha:
+    - [0.0, 0.333, 0.0]
+    - [0.0, 0.0, -1.5707963267948966]
+    - [0.0, 0.316, 1.5707963267948966]
+    - [0.0825, 0.0, 1.5707963267948966]
+    - [-0.0825, 0.384, -1.5707963267948966]
+    - [0.0, 0.0, 1.5707963267948966]
+    - [0.088, 0.0, 1.5707963267948966]
+  flange_d: 0.107                   # HERMES FLANGE_D: panda_link8 along link 7's z
+  hand_yaw: -0.7853981633974483     # HERMES HAND_YAW: the hand is the flange turned by −π/4 about z
+  tcp_offset: 0.1034                # HERMES TCP_OFFSET (pad centre) = LAB F_T_EE z; Desk's end effector must be the
+                                    # Franka Hand preset — the server checks O_T_EE against this FK at start
+  fk_check_tol_m: 0.0005            # server start check: |O_T_EE − FK(q)| (position) must be below this
+  fk_check_tol_rad: 0.005           # … and the orientation difference
+
+joints:
+  position_limits:                  # SPEC FR3 joint-space table, q_min / q_max (AUDIT "Joint position limits")
+    - [-2.9007, 2.9007]
+    - [-1.8361, 1.8361]
+    - [-2.9007, 2.9007]
+    - [-3.0770, -0.1169]
+    - [-2.8763, 2.8763]
+    - [0.4398, 4.6216]
+    - [-3.0508, 3.0508]
+  velocity_limits: [2.0, 1.0, 1.5, 1.25, 3.0, 1.5, 3.0]  # SPEC "Suggested rectangular position–velocity limits" q̇_max
+  velocity_offset: [0.6599, 0.2517, 0.2000, 0.3533, 0.5757, 0.4878, 0.4628]  # SPEC position-based limit q̇_offset
+  velocity_deceleration: [6.0, 2.585, 3.5, 4.0, 17.0, 5.5, 17.0]             # SPEC position-based limit q̈_dec
+  torque_limits: [87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0]  # SPEC τ_j,max (AUDIT "Joint torque")
+  torque_rate_limit: 1000.0         # SPEC τ̇_j,max N m/s (libfranka aborts above it: controller_torque_discontinuity)
+  velocity_guard_ratio: 0.95        # server: a joint at ≥ 95 % of its limit (the smaller of the rectangular and the
+                                    # position-based one) stops the arm (protective
+                                    # stop, counted) before libfranka's own joint_velocity_violation abort
+  position_guard_margin: 0.05       # server: a joint within 0.05 rad of a hard limit stops the arm (the synthesis keeps
+                                    # 0.4 rad: reaching this is a model mismatch)
+
+hand:                               # Franka Hand on franka::Gripper (non-real-time thread)
+  max_width: 0.0809                 # LAB hand_max_width (measured after homing); the open command is min(0.08, max)
+  open_width: 0.08                  # HERMES FINGER_OPEN 0.04 per finger = 80 mm
+  speed: 0.05                       # REFDEP gripper.speed, the Hand's 50 mm/s (AUDIT "Gripper speed / grip hold")
+  grasp_force: 30.0                 # CTRL FINGER_EFFORT 30 N = the Hand's continuous minimum (hand manual 1.2 §5.1)
+  grasp_epsilon_outer: 0.08         # grasp succeeds at any width ≤ 8 cm (the apple, the handle bar, the button face)
+  stroke_s: 0.8                     # CTRL hand stroke; the synthesis holds the arm GRIP_S = 1.0 s per grip
+  poll_hz: 50                       # gripper state reads (width for the observation) in the gripper thread
+
+controller:                         # the virtual-acceleration OSC (VirtualAccelOSCAction), CTRL values
+  servo_dt: 0.001                   # libfranka's torque interface: 1 kHz (AUDIT "Control rate")
+  decision_dt: 0.1                  # 10 Hz decisions: the agents' training rate (the bundle's Δ).
+                                    # 100 Hz ("100hz_1khz": 0.01, ramp_s 0.005, restart_carry true) made the motion
+                                    # step-like on the robot (2026-11-24): the 10 Hz policy re-deciding every 10 ms
+  stiffness: [400.0, 400.0, 400.0, 400.0, 400.0, 400.0]  # CTRL 1/s² (position xyz, rotation xyz)
+  damping_ratio: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]          # CTRL
+  nullspace_stiffness: 20.0         # CTRL N m/rad (Euclidean posture stiffness, projected)
+  nullspace_damping: 4.0            # CTRL 1/s (mass-weighted)
+  f_cap: 15.0                       # CTRL N: feedback force cap (D18 decoupled cap)
+  m_cap: 3.0                        # CTRL N m
+  f_bound: 20.0                     # CTRL N: hard bound of the feedback force
+  m_bound: 3.5                      # CTRL N m
+  input_limit: [1.25, 1.25, 1.25, 2.5, 2.5, 2.5]  # CTRL m/s², rad/s²: the synthesis lattice's outer edges
+  ramp_s: 0.03                      # CTRL ramp at 10 Hz: jerk_tau 30 ms (the bundle records it)
+  restart_carry: false              # CTRL restart_carry["10hz"]
+  coriolis_compensation: true       # CTRL; gravity is the robot's own (libfranka adds τ_g)
+  latency_compensation: false       # OFF = the trained controller. On: a free decision arriving δ after its snapshot is
+                                    # realised as u + (u − ũ_prev) δ/(Δ − δ) (include/sm/osc.hpp). On the
+                                    # mock it did not help under the torque-rate limit (closed-loop residuals:
+                                    # v q99 1.39e-2 → 1.51e-2 m/s at δ = 2 ticks): compare on the robot's calibration run
+  friction_compensation:            # τ += f_c ⊙ tanh(q̇_d / eps): the joints' Coulomb friction in the direction the
+                                    # reference moves them (the game's model is frictionless). On the robot (2026-11-24,
+                                    # 10 Hz, without it) the arm reached ~50 % of the commanded velocity and the wrist did
+                                    # not turn: each free decision restarts the reference from the measured state, so the
+                                    # feedback never builds past the friction. 80 % of the Panda's identified Coulomb
+                                    # friction (Gaz et al. 2019) — on the friction mock it restores the frictionless
+                                    # residuals (v q99 8.0 → 4.7 mm/s)
+    coulomb: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]          # OFF with joint tracking (was 0.43 0.70 0.51 1.02 0.20 0.20 0.09)   # N m; 1–4: 80 % of the Panda's; the wrist below what the
+                                    # robot's τ_ext showed held still (0.16–0.31 / ±0.25 / 0.07–0.11, run.bin 17:12):
+                                    # 0.67 / 0.24 / 0.45 made joint 7 run away at −0.6 rad/s (run 20261124-170709)
+    eps: 0.02                       # rad/s
+    lead: 0.02                      # s: the reference's velocity this far ahead (the direction it is accelerating to)
+  velocity_assist: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  # OFF with joint tracking (was 5 5 5 5 5 5 2.5)  # N m s/rad: τ += K_v (q̇_d − q̇), q̇_d the joint velocity the
+                                    # reference asks for. The task law gives the wrist almost no torque (Λ about the
+                                    # approach 0.0025 kg m²: joint 7 got ≤ 0.04 N m against ~0.1 N m friction), so the
+                                    # hand's rotation lagged 2–3 velocity cells after 0.2 s and every action was refused
+                                    # (run 20261124-171141). At most the goto move's joint damping (j7 ≈ 1.4, j5–6 ≈ 7)
+  velocity_assist_kp: 5.0          # 1/s: the assist's q̇_d also pulls toward the reference's pose: the hand's yaw drifted
+                                    # out of its ±0.05 rad box while joint 7 sat in its friction (run 20261124-172316:
+                                    # the only axis out of the game was rz; the policy's corrections were not executed)
+  tracking: joint                   # joint: the episode's reference tracked in joint space: a joint reference q_r follows the
+                                    # task reference (closed-loop IK), τ = K (q_r − q) + D (q̇_r − q̇) + M q̈_r + c with
+                                    # the goto gains (Franka's FR3 values). "task": the trained task-space law (capped
+                                    # feedback 15 N / 3 N m) — on the robot it did not overcome the joints' friction: the
+                                    # arm lagged the model by ~50 % in velocity and the wrist did not turn (2026-11-24)
+  joint_tracking:
+    ik_gain: 20.0                   # 1/s: FK(q_r) pulled onto the task reference
+    ik_damping: 0.01                # damped least squares λ
+    null_gain: 2.0                  # 1/s: q_r's null-space pull toward the posture
+    ddq_max: 20.0                   # rad/s²: bound of the feedforward joint acceleration
+    null_vmax: 0.3                  # rad/s: the null-space pull's largest joint speed (a plan posture 1 rad from the
+                                    # joints at null_gain 2 /s tripped joint_velocity_violation, 2026-11-25); q_r's
+                                    # velocity is also bounded by 80 % of joints.velocity_limits
+  torque_rate_command: 950.0        # N m/s: the server's own slew limit, 5 % under SPEC 1000 (the simulated controller
+                                    # used 1000; libfranka's check is on the commanded torque — margin for rounding)
+  libfranka_rate_limiter: true      # ON, as the lab's earlier working server (LAB). Was
+                                    # false (REFDEP: "the modelled controller has no extra limiter"): on the robot,
+                                    # 2026-11-24, the arm shook during the first motion with it and the filter off
+  libfranka_cutoff_hz: 100.0        # libfranka's torque low-pass at its default 100 Hz (franka::kDefaultCutoffFrequency;
+                                    # the lab's working server). Off (1000) passed the encoder-velocity noise × the
+                                    # damping gains straight into the torque. Not in the trained model: its lag is part
+                                    # of what the robot's calibration of the tracking error measures
+
+decision:                           # the decision clock (server side; controller.decision_dt)
+  budget_s: 0.050                   # a decision's command must reach the server within 50 ms of its state snapshot
+                                    # (half the 10 Hz decision; it decides in ~3 ms, but the shared machine's load delayed
+                                    # answers to 11 / 21 ms, runs 20261124-175137 / -175551 — 10 / 20 ms stopped them; the
+                                    # continuous reference applies a late input from its snapshot: the model is kept);
+                                    # later → the fallback brake runs for that decision (counted)
+  brake_bound: [1.25, 1.25, 1.25, 2.5, 2.5, 2.5]  # the free kinds' a_max (Episode mode's brake)
+  # (the next three and side_priority / side_cpu: read neither by the server nor by HACS; settings of an earlier
+  # decision process, kept so that this file's keys equal the copy saved with the recorded runs)
+  reference: continuous             # the reference is never restarted from the measured state in free motion
+  recovery: true                    # out of every node's domain in a free box: a PD pull back to its centre
+  governor:                         # the policy's input clipped to these, inside the admissible box
+    a_lin: 0.4                      # m/s²
+    v_lin: 0.08                     # m/s
+    a_rot: 0.05                     # rad/s²
+    v_rot: 0.02                     # rad/s
+  max_consecutive_misses: 3         # this many missed decisions in a row (0.3 s at 10 Hz) → protective stop
+  side_priority: 60                 # SCHED_FIFO priority of the decision process (below the 1 kHz loop's 80)
+  side_cpu: -1                      # pin the decision process to this CPU (-1: no pinning)
+
+stop:                               # protective stop (a guard, the operator's STOP, missed decisions): the raw brake
+  rest_speed: 0.01                  # m/s: at rest below this TCP speed …
+  rest_angular_speed: 0.05          # rad/s … and this angular speed, for rest_decisions decisions → hold the pose
+  rest_decisions: 2                 # (0.2 s at 10 Hz)
+
+goto:                               # joint-space move to an episode's start joints (operator-run: a motion command)
+  # τ = K (q_d − q) + D (q̇_d − q̇) + M q̈_d + c with D_j = 2 ζ_j √(K_j M_jj) — each joint critically damped for its own
+  # inertia (the robot's mass matrix, every tick). History on the robot, 2026-11-24:
+  #  - libfranka example torque gains K 600…50, D 50…15: oscillated at 32 Hz, reflex (joint 7: M 0.002 kg m², D h / M
+  #    = 7.5 per tick; stable below ~2) (log episode1)
+  #  - mass-weighted 100 / s², 20 / s (the HERMES executor's): smooth, but joint 6 stopped 199 mrad short (K_eff 6 N m/rad
+  #    against ~1 N m of friction / gravity error): the TCP 26 mm off, outside the synthesis's start set
+  stiffness: [600.0, 600.0, 600.0, 600.0, 250.0, 150.0, 50.0]  # N m/rad: Franka's FR3 move_to_start (franka_ros2 jazzy
+                                                               # franka_bringup/config/controllers.yaml), libfranka's example
+  damping: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]                 # ζ per joint (critical): joint 7 D = 2 √(50 · 0.002) =
+                                                               # 0.63 N m s/rad (Franka: 5; the example: 15)
+  damping_max: [30.0, 30.0, 30.0, 30.0, 10.0, 10.0, 5.0]        # N m s/rad: D_j = min(2 ζ √(K M_jj), this) — Franka's FR3
+                                                               # move_to_start d_gains (franka_ros2 controllers.yaml). Critical
+                                                               # damping on joints 1–4 is 49–70: the move from far rang at
+                                                               # 33–35 Hz on them (log episode2)
+  peak_velocity: 0.2                # rad/s: the min-jerk move's peak joint speed (1.875 Δq / T), far under SPEC's q̇_max
+  min_duration: 2.0                 # s
+  settle_s: 0.5                     # s held at the target before the move counts as done
+  tolerance: 0.01                   # rad: |q − q_target| for done
+
+extra_load:                         # franka::Robot::setLoad — on the Hand beyond Desk's "Default Franka Hand" (0.73 kg):
+                                    # the wrist D435 (72 g), its mount (93 cm³ PLA,
+                                    # ≤ 116 g) and cable. Without it the arm sagged 233 mm in 5 s with only the robot's
+                                    # gravity compensation (log t1_float) and the hold needed ~1 N of
+                                    # feedback (t3_hold)
+  mass: 0.26                        # kg: MEASURED on the robot 2026-11-24 — its external-force estimate at rest
+                                    # 2.56–2.58 N (t2_hold03, t3_hold). Weigh camera + mount + cable and replace
+  com: [0.0411, -0.0467, 0.0251]    # m, flange frame: the camera's optical centre (its hand-eye calibration T_ee_cam
+                                    # through Desk's TCP: yaw −π/4, z 0.1034) — the camera dominates the mass
+  inertia: [0.0003, 0.0, 0.0, 0.0, 0.0003, 0.0, 0.0, 0.0, 0.0003]  # kg m², column-major: a small body (declared)
+
+collision_behavior:                 # franka::Robot::setCollisionBehavior (REFDEP; AUDIT "must change" 4; to CONFIRM)
+  lower_torque: [20.0, 20.0, 18.0, 18.0, 16.0, 14.0, 12.0]   # LAB contact thresholds (logging)
+  upper_torque: [25.0, 25.0, 22.0, 22.0, 16.0, 14.0, 12.0]   # REFDEP: J1–J4 ≥ 25 N × 0.855 m reach; J5–J7 franka_ros
+  lower_force: [5.0, 5.0, 5.0, 5.0, 5.0, 5.0]                # REFDEP lower_force (N) / moments (N m): contact logging
+  upper_force: [25.0, 25.0, 25.0, 25.0, 25.0, 25.0]          # REFDEP: 25 N = the simulated benchmark's quasi-static
+                                                             # contact limit (its "unsafe"); moments 25 N m (franka_ros)
+
+network:                            # decision side ↔ server, localhost UDP (binary packets: include/sm/protocol.hpp)
+  host: 127.0.0.1
+  state_port: 47011                 # server → decision side: one State per decision (and on request)
+  command_port: 47012               # decision side → server: Command / Control packets
+  perception_port: 47013            # server → a perception process too (the wrist camera's pose; 0: not sent);
+                                    # nothing in HACS listens there

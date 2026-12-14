@@ -1,0 +1,7 @@
+{
+ "task": "real_stack_the_grey_cube_on_top_of_the_black_one",
+ "method": "native",
+ "moving": false,
+ "started": "2026-12-14 12:48:46",
+ "trained_checkpoint": "data/baku/stack/snapshot/stack_40k.pt"
+}

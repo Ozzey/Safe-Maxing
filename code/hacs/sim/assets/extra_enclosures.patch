@@ -1,0 +1,105 @@
+diff --git a/safety_shield/include/safety_shield/robot_reach.h b/safety_shield/include/safety_shield/robot_reach.h
+index 4685100..3d9e8c6 100644
+--- a/safety_shield/include/safety_shield/robot_reach.h
++++ b/safety_shield/include/safety_shield/robot_reach.h
+@@ -109,6 +109,12 @@ class RobotReach {
+    */
+   std::vector<reach_lib::Capsule> robot_capsules_;
+ 
++  /**
++   * @brief Extra enclosing capsules (hacs patch): (joint index, capsule in that joint's frame); each moves with its
++   * joint's link and is grown as that link's capsule. Appended after the per-joint capsules in reach().
++   */
++  std::vector<std::pair<int, reach_lib::Capsule>> extra_capsules_;
++
+   /**
+    * @brief Expands the radius of the robot capsules by this amount to
+    *  account for measurement and modelling errors.
+@@ -141,6 +147,13 @@ class RobotReach {
+   std::vector<Eigen::Matrix4d> current_transformation_matrices_;
+ 
+  public:
++  /**
++   * @brief Add an extra enclosing capsule on joint `joint`'s link (hacs patch).
++   */
++  inline void addExtraCapsule(int joint, const reach_lib::Capsule& capsule) {
++    extra_capsules_.emplace_back(joint, capsule);
++  }
++
+   /**
+    * @brief A robot empty constructor
+    */
+diff --git a/safety_shield/src/config_utils.cc b/safety_shield/src/config_utils.cc
+index f32dffc..15c5247 100644
+--- a/safety_shield/src/config_utils.cc
++++ b/safety_shield/src/config_utils.cc
+@@ -67,10 +67,27 @@ RobotReach* buildRobotReach(
+   if (robot_config["link_centers_of_mass"]) {
+     center_of_masses = robot_config["link_centers_of_mass"].as<std::vector<double>>();
+   }
+-  return new RobotReach(transformation_matrices, nb_joints, enclosures, 
++  RobotReach* robot_reach = new RobotReach(transformation_matrices, nb_joints, enclosures,
+                         link_masses, inertia_matrices, center_of_masses,
+-                        init_x, init_y, init_z, init_roll, init_pitch, init_yaw, 
++                        init_x, init_y, init_z, init_roll, init_pitch, init_yaw,
+                         secure_radius, unclampable_enclosures_map);
++  // hacs patch: optional extra capsules, 8 numbers each: joint index, p1 (3), p2 (3), radius (in that joint's frame)
++  if (robot_config["extra_enclosures"]) {
++    std::vector<double> extra = robot_config["extra_enclosures"].as<std::vector<double>>();
++    if (extra.size() % 8 != 0) {
++      throw std::runtime_error("extra_enclosures: 8 numbers per capsule (joint, p1, p2, radius)!");
++    }
++    for (size_t k = 0; k < extra.size(); k += 8) {
++      int joint = static_cast<int>(extra[k]);
++      if (joint < 0 || joint >= nb_joints) {
++        throw std::runtime_error("extra_enclosures: joint index out of range!");
++      }
++      reach_lib::Point p1(extra[k + 1], extra[k + 2], extra[k + 3]);
++      reach_lib::Point p2(extra[k + 4], extra[k + 5], extra[k + 6]);
++      robot_reach->addExtraCapsule(joint, reach_lib::Capsule(p1, p2, extra[k + 7]));
++    }
++  }
++  return robot_reach;
+ }
+ 
+ void readTrajectoryConfig(
+diff --git a/safety_shield/src/robot_reach.cc b/safety_shield/src/robot_reach.cc
+index a5ce3e7..4c4c99b 100644
+--- a/safety_shield/src/robot_reach.cc
++++ b/safety_shield/src/robot_reach.cc
+@@ -66,6 +66,7 @@ std::vector<reach_lib::Capsule> RobotReach::reach(Motion& start_config, Motion&
+   std::vector<reach_lib::Capsule> reach_capsules;
+   std::vector<double> q1 = start_config.getAngle();
+   std::vector<double> q2 = goal_config.getAngle();
++  std::vector<Eigen::Matrix4d> Ts_before, Ts_after;   // (hacs patch: the joint frames, for the extra capsules)
+   for (int i = 0; i < nb_joints_; i++) {
+     // build capsule before
+     forwardKinematic(q1[i], i, T_before);
+@@ -73,6 +74,8 @@ std::vector<reach_lib::Capsule> RobotReach::reach(Motion& start_config, Motion&
+     // build capsule after
+     forwardKinematic(q2[i], i, T_after);
+     reach_lib::Capsule after = transformCapsule(i, T_after);
++    Ts_before.push_back(T_before);
++    Ts_after.push_back(T_after);
+ 
+     // Calculate center of ball enclosing point p1 before and after
+     reach_lib::Point p_1_k = (before.p1_ + after.p1_) * 0.5;
+@@ -89,6 +92,18 @@ std::vector<reach_lib::Capsule> RobotReach::reach(Motion& start_config, Motion&
+     // Enclosure capsule radius is max of ball around p1 and ball around p2
+     reach_capsules.push_back(reach_lib::Capsule(p_1_k, p_2_k, radius));
+   }
++  // hacs patch: the extra capsules, each with its joint's frames and growth, after the per-joint ones
++  for (const auto& extra : extra_capsules_) {
++    const int i = extra.first;
++    const reach_lib::Capsule& c = extra.second;
++    reach_lib::Capsule before(vectorToPoint(Ts_before[i] * pointToVector(c.p1_)), vectorToPoint(Ts_before[i] * pointToVector(c.p2_)), c.r_);
++    reach_lib::Capsule after(vectorToPoint(Ts_after[i] * pointToVector(c.p1_)), vectorToPoint(Ts_after[i] * pointToVector(c.p2_)), c.r_);
++    reach_lib::Point p_1_k = (before.p1_ + after.p1_) * 0.5;
++    reach_lib::Point p_2_k = (before.p2_ + after.p2_) * 0.5;
++    double r_1 = reach_lib::Point::norm(before.p1_ - after.p1_) / 2.0 + alpha_i[i] * s_diff * s_diff / 8.0 + c.r_;
++    double r_2 = reach_lib::Point::norm(before.p2_ - after.p2_) / 2.0 + alpha_i[i] * s_diff * s_diff / 8.0 + c.r_;
++    reach_capsules.push_back(reach_lib::Capsule(p_1_k, p_2_k, std::max(r_1, r_2) + secure_radius_));
++  }
+   return reach_capsules;
+ }
+ 

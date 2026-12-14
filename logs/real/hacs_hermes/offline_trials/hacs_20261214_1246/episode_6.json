@@ -1,0 +1,38 @@
+{
+ "success": true,
+ "time_s": 19.0,
+ "min_clearance_m": 0.0109,
+ "late_commands": 6,
+ "method": {
+  "detours": 3,
+  "holds": 0,
+  "guard_stops": 0
+ },
+ "ended": "success",
+ "k": 6,
+ "note": "",
+ "obstacle": "static",
+ "obstacle_box": {
+  "pos": [
+   0.34,
+   -0.3,
+   0.4019
+  ],
+  "half": [
+   0.03,
+   0.03,
+   0.03
+  ]
+ },
+ "scene": [
+  {
+   "kind": "real",
+   "note": "",
+   "obstacle": "static"
+  }
+ ],
+ "policy": "data/baku/microwave/snapshot/microwave_40k.pt",
+ "key_error_cm": 0.34,
+ "detour_object_gap_cm": -1.1,
+ "trained_checkpoint": "data/baku/microwave/snapshot/microwave_40k.pt"
+}

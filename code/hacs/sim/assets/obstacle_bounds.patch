@@ -1,0 +1,78 @@
+diff --git a/safety_shield/include/safety_shield/human_reach.h b/safety_shield/include/safety_shield/human_reach.h
+index c79c280..2ec6f61 100644
+--- a/safety_shield/include/safety_shield/human_reach.h
++++ b/safety_shield/include/safety_shield/human_reach.h
+@@ -578,6 +578,16 @@ class HumanReach {
+    */
+   std::vector<std::vector<double>> getMaxContactEnergyFromType(bool constrained, ContactType contact_type) const;
+ 
++  /**
++   * @brief Replace the speed and acceleration bounds of the measured joints in the combined motion model (ARTICULATED-COMBINED,
++   * the only model of the constructors without extremities). The model is rebuilt with the same body parts, thicknesses and
++   * system parameters; its occupancy is recomputed at the next reachability analysis.
++   *
++   * @param max_v Maximum velocity of each measured joint [m/s]
++   * @param max_a Maximum acceleration of each measured joint [m/s^2]
++   */
++  void setMaxVelAcc(const std::vector<double>& max_v, const std::vector<double>& max_a);
++
+   /**
+    * @brief Get the the radii of the human body parts in all motion models.
+    * 
+diff --git a/safety_shield/include/safety_shield/safety_shield.h b/safety_shield/include/safety_shield/safety_shield.h
+index 6dced90..1fb6146 100644
+--- a/safety_shield/include/safety_shield/safety_shield.h
++++ b/safety_shield/include/safety_shield/safety_shield.h
+@@ -839,6 +839,14 @@ class SafetyShield {
+     human_reach_->measurement(human_measurement, time);
+   }
+ 
++  /**
++   * @brief Replace the obstacle's (human's) speed and acceleration bounds of every measured joint (HumanReach::setMaxVelAcc);
++   * they hold from the next step on.
++   */
++  inline void setHumanMaxVelAcc(const std::vector<double>& max_v, const std::vector<double>& max_a) {
++    human_reach_->setMaxVelAcc(max_v, max_a);
++  }
++
+   /**
+    * @brief Receive a new human prediction
+    * @details The difference between a measurement and a prediction is two-fold. 
+diff --git a/safety_shield/src/human_reach.cc b/safety_shield/src/human_reach.cc
+index f1ae0b0..c5e1c5d 100644
+--- a/safety_shield/src/human_reach.cc
++++ b/safety_shield/src/human_reach.cc
+@@ -349,4 +349,22 @@ std::vector<std::vector<double>> HumanReach::getMaxContactEnergyFromType(bool co
+   return max_contact_energy;
+ }
+ 
++void HumanReach::setMaxVelAcc(const std::vector<double>& max_v, const std::vector<double>& max_a) {
++  if (max_v.size() != n_joints_meas_ || max_a.size() != n_joints_meas_) {
++    throw std::invalid_argument("setMaxVelAcc: one bound per measured joint expected");
++  }
++  for (auto& model : human_models_) {
++    if (model->get_mode() != "ARTICULATED-COMBINED") {
++      throw std::invalid_argument("setMaxVelAcc: only the combined motion model has these bounds");
++    }
++    std::map<std::string, double> thickness;
++    for (auto body_part : model->get_occupancy_p()) {
++      thickness[body_part->get_name()] = body_part->get_thickness();
++    }
++    reach_lib::Articulated* rebuilt = new reach_lib::ArticulatedCombined(model->get_system(), body_link_joints_, thickness, max_v, max_a);
++    delete model;
++    model = rebuilt;
++  }
++}
++
+ }  // namespace safety_shield
+diff --git a/safety_shield/bindings/safety_shield_bindings.cpp b/safety_shield/bindings/safety_shield_bindings.cpp
+--- a/safety_shield/bindings/safety_shield_bindings.cpp
++++ b/safety_shield/bindings/safety_shield_bindings.cpp
+@@ -164,6 +164,7 @@
+     .def("setEEFContactType", &safety_shield::SafetyShield::setEEFContactType, py::arg("contact_type"))
+     .def("humanMeasurement", static_cast<void (safety_shield::SafetyShield::*)(const std::vector<std::vector<double>> human_measurement, double time)>(&safety_shield::SafetyShield::humanMeasurement), py::arg("human_measurement"), py::arg("time"))
+     .def("humanPrediction", &safety_shield::SafetyShield::humanPrediction, py::arg("human_predictions"))
++    .def("setHumanMaxVelAcc", &safety_shield::SafetyShield::setHumanMaxVelAcc, py::arg("max_v"), py::arg("max_a"))
+     .def("getRobotReachCapsules", &safety_shield::SafetyShield::getRobotReachCapsules)
+     .def("getHumanReachCapsules", &safety_shield::SafetyShield::getHumanReachCapsules, py::arg("type") = 0)
+     .def("getSafety", &safety_shield::SafetyShield::getSafety)

@@ -1,0 +1,260 @@
+diff --git a/safety_shield/CMakeLists.txt b/safety_shield/CMakeLists.txt
+index 62e6cc7..246b951 100644
+--- a/safety_shield/CMakeLists.txt
++++ b/safety_shield/CMakeLists.txt
+@@ -80,7 +80,7 @@ endif()
+ # === External Dependencies ===
+ # Only add pybind11 if needed
+ if(BUILD_PYTHON_BINDINGS AND Python3_FOUND AND pybind11_FOUND)
+-  add_subdirectory(external/pybind11)
++  # add_subdirectory(external/pybind11)  # already provided by find_package above (pip build environment)
+ endif()
+ 
+ add_subdirectory(external/SaRA/ReachLib)
+@@ -174,6 +174,12 @@ install(FILES
+ if(BUILD_PYTHON_BINDINGS AND Python3_FOUND AND pybind11_FOUND)
+   pybind11_add_module(safety_shield_py MODULE bindings/safety_shield_bindings.cpp)
+   target_link_libraries(safety_shield_py PRIVATE ${PROJECT_NAME} spdlog yaml-cpp)
++  if(DEFINED SKBUILD_PROJECT_NAME)  # pip build: install the module as the public sara-shield does
++    set_target_properties(safety_shield_py PROPERTIES INSTALL_RPATH "$ORIGIN/../lib" BUILD_WITH_INSTALL_RPATH TRUE)
++    set_target_properties(${PROJECT_NAME} PROPERTIES INSTALL_RPATH "$ORIGIN" BUILD_WITH_INSTALL_RPATH TRUE)
++    install(TARGETS safety_shield_py DESTINATION ${SKBUILD_PROJECT_NAME})
++    install(FILES __init__.py DESTINATION ${SKBUILD_PROJECT_NAME})
++  endif()
+ endif()
+ 
+ # === Optional: Debug Executables ===
+diff --git a/safety_shield/bindings/safety_shield_bindings.cpp b/safety_shield/bindings/safety_shield_bindings.cpp
+index 7608b3a..5a25942 100644
+--- a/safety_shield/bindings/safety_shield_bindings.cpp
++++ b/safety_shield/bindings/safety_shield_bindings.cpp
+@@ -159,6 +159,7 @@ PYBIND11_MODULE(safety_shield_py, handle) {
+       py::arg("eef_contact_type") = safety_shield::ContactType::EDGE)
+     .def("step", &safety_shield::SafetyShield::step, py::arg("cycle_begin_time"))
+     .def("newLongTermTrajectory", &safety_shield::SafetyShield::newLongTermTrajectory, py::arg("goal_position"), py::arg("goal_velocity"))
++    .def("newLongTermTrajectoryFromWaypoints", &safety_shield::SafetyShield::newLongTermTrajectoryFromWaypoints, py::arg("waypoints"))
+     .def("setLongTermTrajectory", &safety_shield::SafetyShield::setLongTermTrajectory, py::arg("traj"))
+     .def("setEEFContactType", &safety_shield::SafetyShield::setEEFContactType, py::arg("contact_type"))
+     .def("humanMeasurement", static_cast<void (safety_shield::SafetyShield::*)(const std::vector<std::vector<double>> human_measurement, double time)>(&safety_shield::SafetyShield::humanMeasurement), py::arg("human_measurement"), py::arg("time"))
+@@ -170,5 +171,8 @@ PYBIND11_MODULE(safety_shield_py, handle) {
+     .def("getCurrentMotion", &safety_shield::SafetyShield::getCurrentMotion)
+     .def("getEEFContactType", &safety_shield::SafetyShield::getEEFContactType)
+   ;
++  // The waypoint trajectory on its own, for checks from Python.
++  handle.def("trajectoryPlanningFromWaypoints", &safety_shield::trajectoryPlanningFromWaypoints, py::arg("start_motion"), py::arg("waypoints"),
++             py::arg("v_max_allowed"), py::arg("a_max_allowed"), py::arg("j_max_allowed"), py::arg("sample_time"), py::arg("start_time"));
+   
+ }
+diff --git a/safety_shield/include/safety_shield/planning_utils_ruckig_pro.h b/safety_shield/include/safety_shield/planning_utils_ruckig_pro.h
+index efbaa5b..7274f69 100644
+--- a/safety_shield/include/safety_shield/planning_utils_ruckig_pro.h
++++ b/safety_shield/include/safety_shield/planning_utils_ruckig_pro.h
+@@ -16,7 +16,8 @@
+ 
+ #include <Eigen/Dense>
+ #include <ruckig/ruckig.hpp>
+-#include <ruckig/trackig.hpp>
++#include <array>
++#include <cmath>
+ #include <stdexcept>
+ #include <string>
+ #include <vector>
+diff --git a/safety_shield/src/planning_utils_ruckig_pro.cc b/safety_shield/src/planning_utils_ruckig_pro.cc
+index 71f147d..6b66df9 100644
+--- a/safety_shield/src/planning_utils_ruckig_pro.cc
++++ b/safety_shield/src/planning_utils_ruckig_pro.cc
+@@ -1,7 +1,90 @@
+ #include "safety_shield/planning_utils_ruckig_pro.h"
+ 
++#include <cmath>
++
++// Replacement for the released function, which passes the intermediate waypoints to Ruckig Pro
++// (`input.intermediate_positions`, a commercial feature). Here the same trajectory is built with the free Ruckig:
++// one point-to-point segment per waypoint, chained. An intermediate waypoint is passed exactly, with zero
++// acceleration and with a velocity from which every joint can still stop where it next has to be at rest
++// (where it reverses, or at the last waypoint). If that is not possible without a joint leaving the range it
++// covers when the robot stops at each waypoint, the pass velocity is reduced, down to a stop at the waypoint.
++// Same interface, limits, sampling and output as the released function; the result is not time-optimal.
++
+ namespace safety_shield {
+ 
++namespace {
++
++typedef ruckig::Trajectory<ruckig::DynamicDOFs> Segment;
++
++struct Chain {
++  std::vector<Segment> segments;
++  double duration = 0.0;
++  bool ok = false;
++};
++
++// Largest speed from which a jerk-limited stop, starting with zero acceleration, fits into the distance d.
++double stopSpeed(double d, double a_max, double j_max) {
++  double v = std::cbrt(d * d * j_max);  // acceleration limit not reached: d = v * sqrt(v / j)
++  if (v > a_max * a_max / j_max) {      // reached: d = v / 2 * (v / a + a / j)
++    const double b = a_max * a_max / (2.0 * j_max);
++    v = -b + std::sqrt(b * b + 2.0 * a_max * d);
++  }
++  return v;
++}
++
++// Point-to-point segments through all waypoints; waypoint k is passed with velocity scale * pass[k].
++Chain planChain(const Motion& start_motion, const std::vector<std::vector<double>>& waypoints,
++                const std::vector<std::vector<double>>& pass, double scale, const std::vector<double>& v_max_allowed,
++                const std::vector<double>& a_max_allowed, const std::vector<double>& j_max_allowed,
++                const double sample_time) {
++  const size_t DOFs = start_motion.getAngle().size();
++  ruckig::Ruckig<ruckig::DynamicDOFs> planner(DOFs, sample_time);
++  ruckig::InputParameter<ruckig::DynamicDOFs> input(DOFs);
++  input.max_velocity = v_max_allowed;
++  input.max_acceleration = a_max_allowed;
++  input.max_jerk = j_max_allowed;
++  input.current_position = start_motion.getAngle();
++  input.current_velocity = start_motion.getVelocity();
++  input.current_acceleration = start_motion.getAcceleration();
++  input.target_acceleration = std::vector<double>(DOFs, 0.0);
++  input.target_velocity = std::vector<double>(DOFs, 0.0);
++  Chain chain;
++  for (size_t k = 0; k < waypoints.size(); ++k) {
++    input.target_position = waypoints[k];
++    for (size_t j = 0; j < DOFs; ++j) {
++      input.target_velocity[j] = scale * pass[k][j];
++    }
++    Segment segment(DOFs);
++    const auto result = planner.calculate(input, segment);
++    if (result != ruckig::Result::Working && result != ruckig::Result::Finished) {
++      return chain;
++    }
++    chain.duration += segment.get_duration();
++    chain.segments.push_back(segment);
++    input.current_position = input.target_position;
++    input.current_velocity = input.target_velocity;
++    input.current_acceleration = input.target_acceleration;
++  }
++  chain.ok = true;
++  return chain;
++}
++
++// No joint leaves, in any segment, the range it covers in the same segment of the reference chain.
++bool within(Chain& chain, Chain& reference, double tolerance) {
++  for (size_t k = 0; k < chain.segments.size(); ++k) {
++    const auto extrema = chain.segments[k].get_position_extrema();
++    const auto range = reference.segments[k].get_position_extrema();
++    for (size_t j = 0; j < extrema.size(); ++j) {
++      if (extrema[j].min < range[j].min - tolerance || extrema[j].max > range[j].max + tolerance) {
++        return false;
++      }
++    }
++  }
++  return true;
++}
++
++}  // namespace
++
+ std::vector<Motion> trajectoryPlanningFromWaypoints(
+     const Motion& start_motion,
+     std::vector<std::vector<double>> waypoints,
+@@ -16,43 +99,40 @@ std::vector<Motion> trajectoryPlanningFromWaypoints(
+ 
+   if (waypoints.empty()) return {};
+ 
+-  // last waypoint is target, the rest are intermediates
+-  std::vector<double> target_position = waypoints.back();
+-  waypoints.pop_back();
+-
+-  const size_t max_waypoints = std::max<size_t>(waypoints.size() + 1, 1);
+-
+-  ruckig::Ruckig<ruckig::DynamicDOFs> planner(DOFs, sample_time, max_waypoints);
+-  ruckig::InputParameter<ruckig::DynamicDOFs> input(DOFs);
+-  ruckig::OutputParameter<ruckig::DynamicDOFs> output(DOFs);
+-
+-  // Limits
+-  input.max_velocity     = v_max_allowed;
+-  input.max_acceleration = a_max_allowed;
+-  input.max_jerk         = j_max_allowed;
+-
+-  // Start
+-  input.current_position     = start_motion.getAngle();
+-  input.current_velocity     = start_motion.getVelocity();
+-  input.current_acceleration = start_motion.getAcceleration();
+-
+-  // Target
+-  input.target_position     = target_position;
+-  input.target_velocity     = std::vector<double>(DOFs, 0.0);
+-  input.target_acceleration = std::vector<double>(DOFs, 0.0);
+-
+-  // Intermediate waypoints
+-  input.intermediate_positions = waypoints;
+-
+-  input.interrupt_calculation_duration = 5000;
++  // Velocity at which each intermediate waypoint is passed (the last waypoint is reached at rest).
++  const size_t n = waypoints.size();
++  std::vector<std::vector<double>> pass(n, std::vector<double>(DOFs, 0.0));
++  for (size_t j = 0; j < DOFs; ++j) {
++    double run = 0.0;  // distance from the waypoint to where the joint next has to be at rest
++    for (size_t k = n - 1; k-- > 0;) {
++      const double before = waypoints[k][j] - (k == 0 ? start_motion.getAngle()[j] : waypoints[k - 1][j]);
++      const double after = waypoints[k + 1][j] - waypoints[k][j];
++      if (before * after <= 0.0) {  // the joint reverses or rests here
++        run = 0.0;
++        continue;
++      }
++      run += std::fabs(after);
++      pass[k][j] = std::copysign(std::min(v_max_allowed[j], stopSpeed(run, a_max_allowed[j], j_max_allowed[j])), after);
++    }
++  }
+ 
+-  const auto result = planner.calculate(input, output.trajectory);
+-  if (result != ruckig::Result::Working && result != ruckig::Result::Finished) {
+-    spdlog::error("Trajectory generation failed with result: {}", static_cast<int>(result));
++  // Reference: stop at every waypoint. Then the fastest chain with a pass velocity that stays within its ranges.
++  Chain best = planChain(start_motion, waypoints, pass, 0.0, v_max_allowed, a_max_allowed, j_max_allowed, sample_time);
++  if (!best.ok) {
++    spdlog::error("Trajectory generation through waypoints failed.");
+     return {};
+   }
++  if (n > 1) {
++    Chain reference = best;
++    for (const double scale : {1.0, 0.75, 0.5, 0.25}) {
++      Chain chain = planChain(start_motion, waypoints, pass, scale, v_max_allowed, a_max_allowed, j_max_allowed, sample_time);
++      if (chain.ok && chain.duration < best.duration && within(chain, reference, 1e-3)) {
++        best = chain;
++      }
++    }
++  }
+ 
+-  const double total_time = output.trajectory.get_duration();
++  const double total_time = best.duration;
+   const size_t num_samples = static_cast<size_t>(std::ceil(total_time / sample_time)) + 1;
+ 
+   std::vector<Motion> planned_trajectory;
+@@ -60,19 +140,24 @@ std::vector<Motion> trajectoryPlanningFromWaypoints(
+ 
+   std::vector<double> q(DOFs), dq(DOFs), ddq(DOFs), dddq(DOFs);
+   size_t new_section = 0;
+-  double t_ruckig = 0.0;
++  size_t k = 0;
++  double t_segment = 0.0;  // time at which segment k starts
+   double t_sample = start_time;
+ 
+   for (size_t i = 0; i < num_samples; ++i) {
+-    output.trajectory.at_time(t_ruckig, q, dq, ddq, dddq, new_section);
++    const double t = i * sample_time;
++    while (k + 1 < best.segments.size() && t - t_segment > best.segments[k].get_duration()) {
++      t_segment += best.segments[k].get_duration();
++      ++k;
++    }
++    best.segments[k].at_time(t - t_segment, q, dq, ddq, dddq, new_section);
+ 
+     planned_trajectory.emplace_back(
+         t_sample, q, dq, ddq, dddq, t_sample);
+ 
+     t_sample += sample_time;
+-    t_ruckig += sample_time;
+   }
+ 
+   return planned_trajectory;
+ }
+-}  // namespace safety_shield
+\ No newline at end of file
++}  // namespace safety_shield

@@ -1,0 +1,289 @@
+{
+ "task": "real_unstack_the_grey_cube",
+ "policy": "baku:data/baku/baku_unstack_q16/snapshot/6200.pt",
+ "method": "hacs",
+ "steps": 10,
+ "preview": false,
+ "moving": false,
+ "spec": {
+  "dt": 0.1,
+  "a_max": 0.5,
+  "gripper_open": 0.04,
+  "gripper_closed": 0.0,
+  "task_kp": 800.0,
+  "task_kd": 57.0,
+  "max_task_acc": 5.0,
+  "task_force_cap": 8.0,
+  "gripper_force_limit": 6.0,
+  "gripper_speed": 0.02,
+  "finger_damping": 10.0,
+  "finger_armature": 0.01,
+  "posture_kp": 5.0,
+  "posture_kd": 1.6,
+  "joint_margin": 0.4,
+  "joint_margin_strength": [
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "joint_margin_damping": 3.0,
+  "implicit_damping": true,
+  "grasp_approach": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "rot_kp": 200.0,
+  "rot_kd": 28.0,
+  "max_rot_acc": 20.0,
+  "arm_damping": [
+   0.21,
+   0.21,
+   0.21,
+   0.21,
+   0.21,
+   0.21,
+   0.21
+  ],
+  "arm_armature": [
+   0.195,
+   0.195,
+   0.195,
+   0.195,
+   0.074,
+   0.074,
+   0.074
+  ],
+  "arm_frictionloss": [
+   1.137,
+   1.137,
+   1.137,
+   1.137,
+   0.763,
+   0.44,
+   0.248
+  ],
+  "arm_torque_limits": [
+   87.0,
+   87.0,
+   87.0,
+   87.0,
+   12.0,
+   12.0,
+   12.0
+  ],
+  "arm_model": "identified",
+  "friction_eps": 0.01,
+  "physics_dt": 0.02,
+  "contact_cone": "elliptic",
+  "impratio": 10.0,
+  "torque_rate_limit": 1000.0,
+  "joint_velocity_limits": [
+   2.62,
+   2.62,
+   2.62,
+   2.62,
+   5.26,
+   4.18,
+   5.26
+  ],
+  "settle_s": 1.0,
+  "horizon": 600,
+  "stall_s": 20.0,
+  "reset_jitter": 0.02,
+  "workspace_lo": [
+   -0.75,
+   0.05,
+   1.75
+  ],
+  "workspace_hi": [
+   -0.3,
+   0.52,
+   2.1
+  ],
+  "task": "real_unstack_the_grey_cube",
+  "v_max": 0.25,
+  "f_peak": 50.0,
+  "f_max": 25.0,
+  "rot_acc_max": 1.0,
+  "rot_speed_max": 0.5,
+  "rot_ref_clamp_deg": 5.0,
+  "moment_cap": 4.0,
+  "brake_acc": 2.0,
+  "brake_rot_acc": 4.0,
+  "hold_clamp": 0.01,
+  "obstacle_slots": 1,
+  "obstacle_speed_max": 0.25,
+  "obstacle_acc_max": 1.0,
+  "obstacle_pose_error": 0.01,
+  "obstacle_obs_noise": 0.005,
+  "obstacle_sensor_hz": 50.0,
+  "shield_brake_acc": 5.0,
+  "shield_brake_jerk": 400.0,
+  "shield_normal_acc": 3.0,
+  "shield_normal_jerk": 40.0,
+  "shield_joint_speed": 1.0,
+  "planning_clearance": 0.01,
+  "detour_pose_tolerance": [
+   0.02,
+   0.2
+  ],
+  "detour_waypoint_rad": 0.05,
+  "native_kp": 150.0,
+  "native_control": "joint",
+  "detour_trigger_s": 0.75,
+  "detour_velocity_after_s": 0.3,
+  "detour_execution": "motor",
+  "stop_mode": "brake",
+  "guard_floor": "contact",
+  "detour_joint_speed": 0.5,
+  "detour_joint_acc": 1.5,
+  "detour_soft_band": 0.01,
+  "detour_goal": "joint_first",
+  "record_hand_path": false,
+  "guard_margin": "fixed",
+  "link_margin": 0.02,
+  "task_inertia_max": 40.0,
+  "joint_limit_margin": 0.02,
+  "joint_speed_fraction": 0.9
+ },
+ "bridge": {
+  "T_base_cam": [
+   [
+    -0.03589915804850258,
+    0.5384927036240591,
+    -0.8418651071252794,
+    1.2369870181411677
+   ],
+   [
+    0.9970421448935829,
+    -0.03798568471579675,
+    -0.06681353951613889,
+    0.07541993345824702
+   ],
+   [
+    -0.06795742606522968,
+    -0.8417735419341251,
+    -0.5355362661316843,
+    0.671372409656992
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "T_ee_cam": [
+   [
+    -0.006228215593268208,
+    -0.9180832558387526,
+    -0.3963386742156776,
+    0.0625128563497604
+   ],
+   [
+    0.9999110944607651,
+    -0.001044578369278737,
+    -0.013293307726233328,
+    0.0020662150581582314
+   ],
+   [
+    0.011790356432173119,
+    -0.3963862310985957,
+    0.918008139011115,
+    -0.07548883832221823
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "table": {
+   "origin": [
+    0.19617830063275357,
+    0.009990912774348937,
+    -0.02215282209185218
+   ],
+   "up": [
+    -0.03711423795969892,
+    -0.004070048203934862,
+    0.9993027409390455
+   ],
+   "clicked": [
+    [
+     -0.3335723246197284,
+     0.3914057142200035,
+     -0.039901584653204036
+    ],
+    [
+     -0.30782323945175594,
+     -0.38812951085467584,
+     -0.042877571303139184
+    ],
+    [
+     0.7100917228706782,
+     -0.33919288553918525,
+     -0.004069215333490472
+    ],
+    [
+     0.7160170437318204,
+     0.37588033327125336,
+     -0.0017629170775750325
+    ]
+   ],
+   "max_residual_mm": 0.4,
+   "saved": "2026-12-02 17:35:21"
+  },
+  "table_origin": [
+   0.19617830063275357,
+   0.009990912774348937,
+   -0.02215282209185218
+  ],
+  "table_up": [
+   -0.03711423795969891,
+   -0.004070048203934861,
+   0.9993027409390453
+  ],
+  "position_gain": 5.0,
+  "rotation_gain": 5.0,
+  "max_linear_speed": 0.25,
+  "max_angular_speed": 0.4,
+  "workspace": [
+   [
+    0.16,
+    1.0
+   ],
+   [
+    -1.0,
+    0.35
+   ],
+   [
+    0.0,
+    0.71
+   ]
+  ],
+  "home_joints": [
+   -0.00633,
+   -0.99146,
+   0.02246,
+   -2.68242,
+   0.05889,
+   1.69572,
+   0.88545
+  ],
+  "policy_timeout_ms": 300,
+  "tracker": "10.127.102.190",
+  "cameras": {
+   "static": "cam_2",
+   "wrist": "cam_1"
+  }
+ },
+ "started": "2026-12-12 17:51:54",
+ "page": true
+}

@@ -1,0 +1,76 @@
+{
+ "success": true,
+ "time_s": 23.6,
+ "min_clearance_m": 0.0106,
+ "late_commands": 13,
+ "method": {
+  "detours": 8,
+  "holds": 0,
+  "guard_stops": 0
+ },
+ "ended": "success",
+ "k": 0,
+ "note": "",
+ "obstacle": "static",
+ "obstacle_box": {
+  "pos": [
+   0.7,
+   0.09,
+   0.3569
+  ],
+  "half": [
+   0.03,
+   0.03,
+   0.03
+  ]
+ },
+ "scene": [
+  {
+   "kind": "real",
+   "note": "",
+   "obstacle": "static",
+   "objects": [
+    {
+     "name": "grey cube",
+     "pos": [
+      0.4761,
+      0.1553,
+      0.0188
+     ],
+     "half": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "mark": [
+      0.4761,
+      0.1553,
+      0.0554
+     ]
+    },
+    {
+     "name": "black cube",
+     "pos": [
+      0.5983,
+      0.0317,
+      0.0229
+     ],
+     "half": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "mark": [
+      0.5983,
+      0.0317,
+      0.1185
+     ]
+    }
+   ]
+  }
+ ],
+ "policy": "data/baku/stack/snapshot/stack_40k.pt",
+ "key_error_cm": 0.1,
+ "detour_object_gap_cm": 6.4,
+ "trained_checkpoint": "data/baku/stack/snapshot/stack_40k.pt"
+}

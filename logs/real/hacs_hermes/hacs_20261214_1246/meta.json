@@ -1,0 +1,7 @@
+{
+ "task": "real_open_the_microwave",
+ "method": "hacs",
+ "moving": false,
+ "started": "2026-12-14 12:46:22",
+ "trained_checkpoint": "data/baku/microwave/snapshot/microwave_40k.pt"
+}

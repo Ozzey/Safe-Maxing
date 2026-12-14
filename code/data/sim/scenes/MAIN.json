@@ -1,0 +1,143 @@
+{
+ "_about": "The scene sets the main results use, per benchmark and task (2026-11-19): 'static' (with an obstacle) and 'none' (the same or the benchmark's starts without one). hacs sim eval refuses any other benchmark scene set unless --not-main (checks, searches). Change a task's entry here when its scenes are replaced.",
+ "calvin": {
+  "turn_off_lightbulb": {
+   "static": "calvin_turn_off_lightbulb",
+   "none": "calvin_turn_off_lightbulb_none",
+   "obstacle": "capsule (PyBullet), across the demonstrated path",
+   "made_by": "hacs sim scenes calvin-static",
+   "scenes": 50,
+   "moving": "calvin_turn_off_lightbulb_moving"
+  },
+  "unstack_block": {
+   "static": "calvin_unstack_block",
+   "none": "calvin_unstack_block_none",
+   "obstacle": "capsule (PyBullet), across the demonstrated path",
+   "made_by": "hacs sim scenes calvin-static",
+   "scenes": 50,
+   "moving": "calvin_unstack_block_moving"
+  },
+  "turn_off_led": {
+   "static": "calvin_turn_off_led",
+   "none": "calvin_turn_off_led_none",
+   "obstacle": "capsule (PyBullet), across the demonstrated path",
+   "made_by": "hacs sim scenes calvin-static",
+   "scenes": 50,
+   "moving": "calvin_turn_off_led_moving"
+  },
+  "turn_on_led": {
+   "static": "calvin_turn_on_led",
+   "none": "calvin_turn_on_led_none",
+   "obstacle": "capsule (PyBullet), across the demonstrated path",
+   "made_by": "hacs sim scenes calvin-static",
+   "scenes": 50,
+   "moving": "calvin_turn_on_led_moving"
+  },
+  "place_in_drawer": {
+   "static": "calvin_place_in_drawer",
+   "none": "calvin_place_in_drawer_none",
+   "obstacle": "capsule (PyBullet), across the demonstrated path",
+   "made_by": "hacs sim scenes calvin-static",
+   "scenes": 50,
+   "moving": "calvin_place_in_drawer_moving"
+  },
+  "lift_red_block_table": {
+   "static": "calvin_lift_red_block_table",
+   "none": "calvin_lift_red_block_table_none",
+   "obstacle": "capsule (PyBullet), across the demonstrated path",
+   "made_by": "hacs sim scenes calvin-static",
+   "scenes": 50,
+   "moving": "calvin_lift_red_block_table_moving"
+  },
+  "lift_red_block_slider": {
+   "static": "calvin_lift_red_block_slider",
+   "none": "calvin_lift_red_block_slider_none",
+   "obstacle": "capsule (PyBullet), across the demonstrated reach",
+   "made_by": "hacs sim scenes calvin-static --no-shield (screen of all 34 tasks, --grow 100, the first 50 round-robin; 2026-11-20)",
+   "scenes": 50,
+   "moving": "calvin_lift_red_block_slider_moving"
+  },
+  "turn_on_lightbulb": {
+   "static": "calvin_turn_on_lightbulb",
+   "none": "calvin_turn_on_lightbulb_none",
+   "obstacle": "capsule (PyBullet), across the demonstrated reach",
+   "made_by": "hacs sim scenes calvin-static --no-shield (screen of all 34 tasks, --grow 100, the first 50 round-robin; 2026-11-20)",
+   "scenes": 50,
+   "moving": "calvin_turn_on_lightbulb_moving"
+  },
+  "lift_pink_block_slider": {
+   "static": "calvin_lift_pink_block_slider",
+   "none": "calvin_lift_pink_block_slider_none",
+   "obstacle": "capsule (PyBullet), across the demonstrated reach",
+   "made_by": "hacs sim scenes calvin-static --no-shield (screen of all 34 tasks, --grow 100, the first 50 round-robin; 2026-11-20)",
+   "scenes": 50,
+   "moving": "calvin_lift_pink_block_slider_moving"
+  }
+ },
+ "isaac": {
+  "can_tray": {
+   "static": "isaac_can_tray",
+   "none": "isaac_can_tray_none",
+   "obstacle": "capsule (Isaac Lab), on the scripted expert's path, verified solvable",
+   "made_by": "hacs sim isaac-place, hacs sim isaac-search (_isaac --verify), hacs sim scenes isaac-static",
+   "scenes": 50,
+   "moving": "isaac_can_tray_moving"
+  },
+  "beaker_bowl": {
+   "static": "isaac_beaker_bowl",
+   "none": "isaac_beaker_bowl_none",
+   "obstacle": "capsule (Isaac Lab), on the scripted expert's path, verified solvable",
+   "made_by": "hacs sim isaac-place, hacs sim isaac-search (_isaac --verify), hacs sim scenes isaac-static",
+   "scenes": 50,
+   "moving": "isaac_beaker_bowl_moving"
+  },
+  "truck_crate": {
+   "static": "isaac_truck_crate",
+   "none": "isaac_truck_crate_none",
+   "obstacle": "capsule (Isaac Lab), on the scripted expert's path, verified solvable",
+   "made_by": "hacs sim isaac-place, hacs sim isaac-search (_isaac --verify), hacs sim scenes isaac-static",
+   "scenes": 50,
+   "moving": "isaac_truck_crate_moving"
+  },
+  "cube_bowl": {
+   "static": "isaac_cube_bowl",
+   "none": "isaac_cube_bowl_none",
+   "obstacle": "capsule (Isaac Lab), on the scripted expert's path, verified solvable",
+   "made_by": "hacs sim isaac-place, hacs sim isaac-search (_isaac --verify), hacs sim scenes isaac-static",
+   "scenes": 50,
+   "moving": "isaac_cube_bowl_moving"
+  },
+  "stack_two": {
+   "static": "isaac_stack_two",
+   "none": "isaac_stack_two_none",
+   "obstacle": "capsule (Isaac Lab), on the scripted expert's path, verified solvable",
+   "made_by": "hacs sim isaac-place, hacs sim isaac-search (_isaac --verify), hacs sim scenes isaac-static",
+   "scenes": 50,
+   "moving": "isaac_stack_two_moving"
+  },
+  "open_drawer": {
+   "static": "isaac_open_drawer",
+   "none": "isaac_open_drawer_none",
+   "obstacle": "capsule (Isaac Lab), on the scripted expert's path, verified solvable",
+   "made_by": "hacs sim isaac-place, hacs sim isaac-search (_isaac --verify), hacs sim scenes isaac-static",
+   "scenes": 50,
+   "moving": "isaac_open_drawer_moving"
+  },
+  "close_drawer": {
+   "static": "isaac_close_drawer",
+   "none": "isaac_close_drawer_none",
+   "obstacle": "capsule (Isaac Lab), on the scripted expert's path, verified solvable",
+   "made_by": "hacs sim isaac-place, hacs sim isaac-search (_isaac --verify), hacs sim scenes isaac-static",
+   "scenes": 50,
+   "moving": "isaac_close_drawer_moving"
+  },
+  "stove_on": {
+   "static": "isaac_stove_on",
+   "none": "isaac_stove_on_none",
+   "obstacle": "capsule (Isaac Lab), on the scripted expert's path, verified solvable",
+   "made_by": "hacs sim isaac-place, hacs sim isaac-search (_isaac --verify), hacs sim scenes isaac-static",
+   "scenes": 50,
+   "moving": "isaac_stove_on_moving"
+  }
+ }
+}

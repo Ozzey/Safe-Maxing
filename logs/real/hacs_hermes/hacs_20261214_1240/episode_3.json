@@ -1,0 +1,58 @@
+{
+ "success": true,
+ "time_s": 12.3,
+ "min_clearance_m": 0.0129,
+ "late_commands": 7,
+ "method": {
+  "detours": 7,
+  "holds": 0,
+  "guard_stops": 0
+ },
+ "ended": "success",
+ "k": 3,
+ "note": "",
+ "obstacle": "static",
+ "obstacle_box": {
+  "pos": [
+   0.49,
+   -0.33,
+   0.4374
+  ],
+  "half": [
+   0.03,
+   0.03,
+   0.03
+  ]
+ },
+ "scene": [
+  {
+   "kind": "real",
+   "note": "",
+   "obstacle": "static",
+   "objects": [
+    {
+     "name": "stove (button at the mark)",
+     "pos": [
+      0.4386,
+      -0.3087,
+      0.0698
+     ],
+     "half": [
+      0.15,
+      0.16,
+      0.0837
+     ],
+     "mark": [
+      0.4386,
+      -0.1787,
+      0.1634
+     ]
+    }
+   ]
+  }
+ ],
+ "policy": "data/baku/stove/snapshot/stove_40k.pt",
+ "key_error_cm": 0.11,
+ "detour_object_gap_cm": 8.3,
+ "trained_checkpoint": "data/baku/stove/snapshot/stove_40k.pt"
+}

@@ -1,0 +1,102 @@
+{
+ "real_dp_scratch": {
+  "kind": "dp",
+  "checkpoint": "dp/franka6_mt/20261201172648/models/model_epoch_100.pth",
+  "sha256": "8921689a4d1ee197f370687f6eefd8d3ea1a89ad43d4531d16f618b9b3aa2709",
+  "bytes": 1169839777,
+  "note": "real FR3: robomimic diffusion policy on the 6 teleoperated tasks (hacs real dataset, data/real/dp/franka6_mt.json), from scratch, epoch 100"
+ },
+ "real_dp_isaac_ft": {
+  "kind": "dp",
+  "checkpoint": "dp/franka6_ft_isaac/20261202175813/models/model_epoch_100.pth",
+  "sha256": "e038f9d7ef5e464cff422190d6ac06d9b63362ad15dff54a010bb390916120f4",
+  "bytes": 1169839905,
+  "note": "real FR3: the Isaac Lab diffusion policy (isaac_dp) fine-tuned on the 6 tasks (data/real/dp/franka6_ft_isaac.json), epoch 100"
+ },
+ "real_baku_q10": {
+  "kind": "baku",
+  "checkpoint": "baku/baku_6task_libero150/snapshot/100000.pt",
+  "sha256": "5a00c52c3e76ea54374c2c72b5a0906e0115fa994fc3a7500a7585e6005cc393",
+  "bytes": 113268294,
+  "note": "real FR3: BAKU (VQ-BeT) post-trained from the LIBERO-10 BAKU (150k) on the 6 tasks, 10-step chunks, 100k steps (hacs real train-baku --num-queries 10, 2026-11-25); needs data/real/baku/baku_6task_libero150/.hydra"
+ },
+ "real_baku_q16": {
+  "kind": "baku",
+  "checkpoint": "baku/baku_6task_libero150_q16/snapshot/100000.pt",
+  "sha256": "0f1aa8bea7418c070bb189c97c03505da504e8eac182fecdfe767a87ae8684cb",
+  "bytes": 117542790,
+  "note": "real FR3: as real_baku_q10 with 16-step chunks (1.6 s plan), 100k steps (hacs real train-baku --num-queries 16, 2026-12-09; VQ-VAE reconstruction 0.026 vs 0.023 for 10 steps); needs data/real/baku/baku_6task_libero150_q16/.hydra"
+ },
+ "real_baku_q10_60k": {
+  "kind": "baku",
+  "checkpoint": "baku/baku_6task_libero150/snapshot/60000.pt",
+  "sha256": "2e81617eae886cb20de446b7719ee0d4e00f9defd8f899a8ceeb1809a5c89a6d",
+  "bytes": 113268294,
+  "note": "real FR3: real_baku_q10's run at 60k steps (of 100k)"
+ },
+ "real_baku_q16_60k": {
+  "kind": "baku",
+  "checkpoint": "baku/baku_6task_libero150_q16/snapshot/60000.pt",
+  "sha256": "1f6a21411097ad76eed1d9f7ddd0f332faccbc2250d277e401409b911107a301",
+  "bytes": 117542790,
+  "note": "real FR3: real_baku_q16's run at 60k steps (of 100k)"
+ },
+ "real_baku_q16_80k": {
+  "kind": "baku",
+  "checkpoint": "baku/baku_6task_libero150_q16/snapshot/80000.pt",
+  "note": "real FR3: real_baku_q16's run at 80k steps (of 100k); sha256 and size not recorded (hacs real fetch-models copies it unchecked)"
+ },
+ "real_baku_cube_cups_40k": {
+  "kind": "baku",
+  "checkpoint": "baku/cube_cups/snapshot/cube_cups_40k.pt",
+  "note": "real FR3: real_baku_q16 (100k) fine-tuned on one task, pick up the black cube and place it in between the cups (80 demonstrations, action head kept), 16-step chunks, 40k steps; needs data/real/baku/cube_cups/.hydra; sha256 and size not recorded (hacs real fetch-models copies it unchecked)"
+ },
+ "real_baku_stack_40k": {
+  "kind": "baku",
+  "checkpoint": "baku/stack/snapshot/stack_40k.pt",
+  "note": "real FR3: real_baku_q16 (100k) fine-tuned on one task, stack the grey cube on top of the black one (80 demonstrations, action head kept), 16-step chunks, 40k steps; needs data/real/baku/stack/.hydra; sha256 and size not recorded (hacs real fetch-models copies it unchecked)"
+ },
+ "real_baku_stove_40k": {
+  "kind": "baku",
+  "checkpoint": "baku/stove/snapshot/stove_40k.pt",
+  "note": "real FR3: real_baku_q16 (100k) fine-tuned on one task, turn on the stove (70 demonstrations, action head kept), 16-step chunks, 40k steps; needs data/real/baku/stove/.hydra; sha256 and size not recorded (hacs real fetch-models copies it unchecked)"
+ },
+ "real_baku_stove_20k": {
+  "kind": "baku",
+  "checkpoint": "baku/stove/snapshot/stove_20k.pt",
+  "note": "real FR3: real_baku_stove_40k's run at 20k steps (of 40k); sha256 and size not recorded (hacs real fetch-models copies it unchecked)"
+ },
+ "real_baku_microwave_40k": {
+  "kind": "baku",
+  "checkpoint": "baku/microwave/snapshot/microwave_40k.pt",
+  "note": "real FR3: real_baku_q16 (100k) fine-tuned on one task, open the microwave (its demonstrations in the 6-task set, action head kept), 16-step chunks, 40k steps; needs data/real/baku/microwave/.hydra; sha256 and size not recorded (hacs real fetch-models copies it unchecked)"
+ },
+ "real_baku_scratch": {
+  "kind": "baku",
+  "checkpoint": "baku/baku_6task_scratch/snapshot/100000.pt",
+  "sha256": "2ec0b5d93b65485e08361559be7bf6c6426abff80a08504f0439fc9705dac19b",
+  "bytes": 113268166,
+  "note": "real FR3: BAKU (VQ-BeT) trained from scratch (no LIBERO) on the 6 tasks, 10-step chunks, 100k steps (2026-11-25, BAKU-franka 1125_133338); needs data/real/baku/baku_6task_scratch/.hydra"
+ },
+ "real_baku_scratch_q16": {
+  "kind": "baku",
+  "checkpoint": "baku/baku_6task_scratch_q16/snapshot/100000.pt",
+  "sha256": "9c21111a05900181d07e245c881c565529a0cadfb05ef5e3a058fa7cffc6183f",
+  "bytes": 117542662,
+  "note": "real FR3: BAKU (VQ-BeT) trained from scratch (no LIBERO) on the 6 tasks, 16-step chunks, 100k steps (2026-12-10, BAKU-franka 1210_133117); needs data/real/baku/baku_6task_scratch_q16/.hydra"
+ },
+ "real_baku_scratch_q16_80k": {
+  "kind": "baku",
+  "checkpoint": "baku/baku_6task_scratch_q16/snapshot/80000.pt",
+  "sha256": "28f40d049db76ed4fa34229063201af3b98b4a5c63e98e884302b00429ff48fa",
+  "bytes": 117542662,
+  "note": "real FR3: real_baku_scratch_q16's run at 80k steps (of 100k)"
+ },
+ "real_baku_scratch_q16_60k": {
+  "kind": "baku",
+  "checkpoint": "baku/baku_6task_scratch_q16/snapshot/60000.pt",
+  "sha256": "501427f4d1e449b867514ef9a2eea688f760f4dd06b112e9ec40edc972032def",
+  "bytes": 117542662,
+  "note": "real FR3: real_baku_scratch_q16's run at 60k steps (of 100k)"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "success": true,
+ "time_s": 22.2,
+ "min_clearance_m": -0.0177,
+ "late_commands": 2,
+ "method": {
+  "detours": 0,
+  "holds": 0,
+  "guard_stops": 0
+ },
+ "ended": "success",
+ "k": 2,
+ "note": "",
+ "obstacle": "static",
+ "obstacle_box": {
+  "pos": [
+   0.52,
+   -0.03,
+   0.4097
+  ],
+  "half": [
+   0.03,
+   0.03,
+   0.03
+  ]
+ },
+ "scene": [
+  {
+   "kind": "real",
+   "note": "",
+   "obstacle": "static",
+   "objects": [
+    {
+     "name": "black cube",
+     "pos": [
+      0.5167,
+      0.2579,
+      0.0208
+     ],
+     "half": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "mark": [
+      0.5167,
+      0.2579,
+      0.0577
+     ]
+    },
+    {
+     "name": "cups (the cube between them)",
+     "pos": [
+      0.4646,
+      -0.154,
+      0.0521
+     ],
+     "half": [
+      0.13,
+      0.13,
+      0.065
+     ],
+     "mark": [
+      0.4646,
+      -0.154,
+      0.0567
+     ]
+    }
+   ]
+  }
+ ],
+ "policy": "data/baku/cube_cups/snapshot/cube_cups_40k.pt",
+ "key_error_cm": 0.12,
+ "detour_object_gap_cm": null,
+ "trained_checkpoint": "data/baku/cube_cups/snapshot/cube_cups_40k.pt"
+}

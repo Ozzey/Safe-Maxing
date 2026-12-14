@@ -1,0 +1,50 @@
+time,task,policy,method,obstacle,outcome,duration_s,detours,closest_cm,note,run,episode
+2026-12-11 21:49:20,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,none,not countable,8.0,0,,,hacs_20261211_2138,7
+2026-12-11 21:50:08,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,static,failed,13.7,0,,,hacs_20261211_2138,8
+2026-12-11 21:51:02,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,none,not countable,4.1,0,,,hacs_20261211_2138,9
+2026-12-11 21:56:32,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,static,failed,7.0,0,-4.2,,hacs_20261211_2138,14
+2026-12-11 22:10:31,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,static,,13.1,0,contact,,hacs_20261211_2207,0
+2026-12-11 22:15:19,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,static,,20.2,0,contact,,hacs_20261211_2207,1
+2026-12-11 23:39:20,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,static,,22.6,0,3.6,,hacs_20261211_2207,80
+2026-12-11 23:39:30,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,none,,2.5,0,,,hacs_20261211_2207,81
+2026-12-11 23:39:37,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,none,,3.3,0,,,hacs_20261211_2207,82
+2026-12-11 23:39:42,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,none,,1.6,0,,,hacs_20261211_2207,83
+2026-12-11 23:40:24,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,policy alone,static,,2.1,0,0.2,,hacs_20261211_2207,84
+2026-12-12 02:35:38,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,policy alone,none,,17.4,0,,,hacs_20261212_0158,75
+2026-12-12 02:35:55,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,policy alone,none,,7.9,0,,,hacs_20261212_0158,76
+2026-12-12 23:51:16,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,none,,13.4,0,,,hacs_20261212_2340,6
+2026-12-12 23:52:26,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,none,,30.3,0,,,hacs_20261212_2340,7
+2026-12-12 23:56:19,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,none,,31.7,0,,,hacs_20261212_2340,10
+2026-12-12 23:57:18,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,none,,40.4,0,,,hacs_20261212_2340,11
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,15.8,0,contact,,hacs_20261214_1248,0
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,16.3,0,contact,,hacs_20261214_1248,1
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,19.6,0,contact,,hacs_20261214_1248,2
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,16.1,0,contact,,hacs_20261214_1248,3
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,20.3,0,contact,,hacs_20261214_1248,4
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,16.7,0,contact,,hacs_20261214_1248,5
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,19.6,0,contact,,hacs_20261214_1248,6
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,20.2,0,contact,,hacs_20261214_1248,7
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,20.4,0,contact,,hacs_20261214_1248,8
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,policy alone,static,success,17.2,0,contact,,hacs_20261214_1248,9
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,policy alone,static,success,8.1,0,contact,,hacs_20261214_1240,0
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,policy alone,static,success,8.5,0,contact,,hacs_20261214_1240,1
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,policy alone,static,success,6.8,0,contact,,hacs_20261214_1240,2
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,policy alone,static,success,8.4,0,contact,,hacs_20261214_1240,3
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,policy alone,static,success,8.1,0,contact,,hacs_20261214_1240,4
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,policy alone,static,success,7.5,0,contact,,hacs_20261214_1240,5
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,policy alone,static,success,7.6,0,contact,,hacs_20261214_1240,6
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,policy alone,static,success,9.7,0,contact,,hacs_20261214_1240,7
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,25.1,0,contact,,hacs_20261214_1254,0
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,19.7,0,contact,,hacs_20261214_1254,1
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,22.2,0,contact,,hacs_20261214_1254,2
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,22.7,0,contact,,hacs_20261214_1254,3
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,20.2,0,contact,,hacs_20261214_1254,4
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,20.2,0,contact,,hacs_20261214_1254,5
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,20.9,0,contact,,hacs_20261214_1254,6
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,18.3,0,contact,,hacs_20261214_1254,7
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,21.6,0,contact,,hacs_20261214_1254,8
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,policy alone,static,success,18.4,0,contact,,hacs_20261214_1254,9
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,policy alone,static,success,15.4,0,contact,,hacs_20261214_1246,0
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,policy alone,static,success,17.1,0,contact,,hacs_20261214_1246,1
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,policy alone,static,success,15.0,0,contact,,hacs_20261214_1246,2
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,policy alone,static,success,14.4,0,contact,,hacs_20261214_1246,3

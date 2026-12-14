@@ -1,0 +1,488 @@
+time,task,policy,method,obstacle,outcome,duration_s,detours,closest_cm,note,run,episode
+2026-12-11 21:41:17,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,not countable,25.0,4,1.1,,hacs_20261211_2138,0
+2026-12-11 21:41:52,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,not countable,4.6,0,4.8,,hacs_20261211_2138,1
+2026-12-11 21:42:27,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,success,14.6,1,0.9,,hacs_20261211_2138,2
+2026-12-11 21:44:08,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,not countable,50.6,12,-0.1,,hacs_20261211_2138,3
+2026-12-11 21:45:10,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,not countable,27.9,5,1.0,,hacs_20261211_2138,4
+2026-12-11 21:45:39,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,not countable,9.8,1,1.0,,hacs_20261211_2138,5
+2026-12-11 21:46:52,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,success,19.3,0,-3.3,,hacs_20261211_2138,6
+2026-12-11 21:51:53,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,not countable,17.9,0,,,hacs_20261211_2138,10
+2026-12-11 21:52:20,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,not countable,17.5,0,,,hacs_20261211_2138,11
+2026-12-11 21:52:46,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,success,11.3,0,,,hacs_20261211_2138,12
+2026-12-11 21:55:43,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,success,48.6,8,0.2,,hacs_20261211_2138,13
+2026-12-11 22:16:12,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,18.3,0,contact,,hacs_20261211_2207,2
+2026-12-11 22:17:15,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,success,33.1,3,contact,,hacs_20261211_2207,3
+2026-12-11 22:18:13,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,success,25.0,3,1.2,,hacs_20261211_2207,4
+2026-12-11 22:19:57,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,success,11.2,0,,,hacs_20261211_2207,5
+2026-12-11 22:21:12,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,36.6,4,1.3,,hacs_20261211_2207,6
+2026-12-11 22:22:11,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,17.5,0,2.7,,hacs_20261211_2207,7
+2026-12-11 22:22:26,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.5,0,,,hacs_20261211_2207,8
+2026-12-11 22:25:37,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,27.7,0,contact,,hacs_20261211_2207,9
+2026-12-11 22:26:17,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,28.6,6,contact,,hacs_20261211_2207,10
+2026-12-11 22:26:29,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,6.1,0,,,hacs_20261211_2207,11
+2026-12-11 22:28:00,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,37.4,8,contact,,hacs_20261211_2207,12
+2026-12-11 22:28:31,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,14.0,0,contact,,hacs_20261211_2207,13
+2026-12-11 22:29:06,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,11.4,0,,,hacs_20261211_2207,14
+2026-12-11 22:29:52,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,4.6,1,contact,,hacs_20261211_2207,15
+2026-12-11 22:31:40,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,6.9,0,contact,,hacs_20261211_2207,16
+2026-12-11 22:33:11,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,14.0,0,contact,,hacs_20261211_2207,17
+2026-12-11 22:34:17,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,8.5,0,contact,,hacs_20261211_2207,18
+2026-12-11 22:35:26,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,18.3,1,1.7,,hacs_20261211_2207,19
+2026-12-11 22:36:56,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,10.7,0,,,hacs_20261211_2207,20
+2026-12-11 22:38:09,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,24.9,10,0.8,,hacs_20261211_2207,21
+2026-12-11 22:39:17,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,23.3,4,0.9,,hacs_20261211_2207,22
+2026-12-11 22:40:47,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,10.2,0,,,hacs_20261211_2207,23
+2026-12-11 22:47:48,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,16.0,2,0.8,,hacs_20261211_2207,24
+2026-12-11 22:49:48,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,24.8,6,contact,,hacs_20261211_2207,25
+2026-12-11 22:53:14,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,31.3,10,contact,,hacs_20261211_2207,26
+2026-12-11 22:53:59,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,28.5,3,contact,,hacs_20261211_2207,27
+2026-12-11 22:54:29,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,10.0,0,6.4,,hacs_20261211_2207,28
+2026-12-11 22:54:54,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,13.2,0,6.6,,hacs_20261211_2207,29
+2026-12-11 22:56:04,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,38.1,0,contact,,hacs_20261211_2207,30
+2026-12-11 22:56:22,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,13.5,0,contact,,hacs_20261211_2207,31
+2026-12-11 22:56:56,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,20.9,0,contact,,hacs_20261211_2207,32
+2026-12-11 23:04:28,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,12.0,0,contact,,hacs_20261211_2207,33
+2026-12-11 23:10:24,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,16.3,0,contact,,hacs_20261211_2207,34
+2026-12-11 23:13:46,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,13.0,0,6.5,,hacs_20261211_2207,35
+2026-12-11 23:15:21,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,14.9,0,contact,,hacs_20261211_2207,36
+2026-12-11 23:15:41,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,13.4,0,7.2,,hacs_20261211_2207,37
+2026-12-11 23:16:10,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,17.0,0,4.2,,hacs_20261211_2207,38
+2026-12-11 23:16:44,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,23.0,0,3.6,,hacs_20261211_2207,39
+2026-12-11 23:16:51,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,1.7,0,,,hacs_20261211_2207,40
+2026-12-11 23:17:00,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.6,0,,,hacs_20261211_2207,41
+2026-12-11 23:17:31,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,16.4,1,1.4,,hacs_20261211_2207,42
+2026-12-11 23:18:09,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,24.3,2,1.0,,hacs_20261211_2207,43
+2026-12-11 23:18:34,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,18.1,3,0.6,,hacs_20261211_2207,44
+2026-12-11 23:18:55,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,14.0,0,2.2,,hacs_20261211_2207,45
+2026-12-11 23:19:27,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,24.8,0,2.6,,hacs_20261211_2207,46
+2026-12-11 23:20:03,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,25.8,4,contact,,hacs_20261211_2207,47
+2026-12-11 23:20:52,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,27.8,3,contact,,hacs_20261211_2207,48
+2026-12-11 23:22:11,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,32.5,2,contact,,hacs_20261211_2207,49
+2026-12-11 23:22:48,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,15.1,3,0.8,,hacs_20261211_2207,50
+2026-12-11 23:23:21,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,12.4,0,1.0,,hacs_20261211_2207,51
+2026-12-11 23:26:53,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,8.3,0,,,hacs_20261211_2207,52
+2026-12-11 23:27:35,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,16.3,0,,,hacs_20261211_2207,53
+2026-12-11 23:27:54,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,4.5,0,,,hacs_20261211_2207,54
+2026-12-11 23:30:54,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,20.2,0,4.7,,hacs_20261211_2207,55
+2026-12-11 23:31:10,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,2.3,0,8.4,,hacs_20261211_2207,56
+2026-12-11 23:31:17,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.4,0,,,hacs_20261211_2207,57
+2026-12-11 23:31:52,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,28.0,1,1.6,,hacs_20261211_2207,58
+2026-12-11 23:32:45,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,3.3,0,11.7,,hacs_20261211_2207,59
+2026-12-11 23:33:06,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,14.5,0,7.0,,hacs_20261211_2207,60
+2026-12-11 23:33:25,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,1.0,0,14.9,,hacs_20261211_2207,61
+2026-12-11 23:33:33,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.1,0,,,hacs_20261211_2207,62
+2026-12-11 23:34:00,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,20.6,1,1.9,,hacs_20261211_2207,63
+2026-12-11 23:34:20,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,7.0,0,3.6,,hacs_20261211_2207,64
+2026-12-11 23:34:30,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,2.9,0,3.1,,hacs_20261211_2207,65
+2026-12-11 23:34:36,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.1,0,,,hacs_20261211_2207,66
+2026-12-11 23:34:51,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,9.4,0,3.1,,hacs_20261211_2207,67
+2026-12-11 23:35:00,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,4.1,0,,,hacs_20261211_2207,68
+2026-12-11 23:35:16,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.0,0,,,hacs_20261211_2207,69
+2026-12-11 23:35:28,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,6.6,0,,,hacs_20261211_2207,70
+2026-12-11 23:35:41,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,3.1,0,,,hacs_20261211_2207,71
+2026-12-11 23:35:46,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,1.2,0,,,hacs_20261211_2207,72
+2026-12-11 23:36:00,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.6,0,,,hacs_20261211_2207,73
+2026-12-11 23:36:14,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.1,0,,,hacs_20261211_2207,74
+2026-12-11 23:36:35,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,dynamic,,13.1,0,6.8,,hacs_20261211_2207,75
+2026-12-11 23:36:52,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,dynamic,,9.4,0,6.5,,hacs_20261211_2207,76
+2026-12-11 23:37:05,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.6,0,,,hacs_20261211_2207,77
+2026-12-11 23:37:19,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,dynamic,,7.1,0,13.3,,hacs_20261211_2207,78
+2026-12-11 23:38:38,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,dynamic,,20.5,0,2.8,,hacs_20261211_2207,79
+2026-12-11 23:40:42,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,5.6,0,contact,,hacs_20261211_2207,85
+2026-12-11 23:40:59,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,2.4,1,contact,,hacs_20261211_2207,86
+2026-12-11 23:41:11,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,3.2,0,20.9,,hacs_20261211_2207,87
+2026-12-11 23:41:23,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,4.3,0,,,hacs_20261211_2207,88
+2026-12-11 23:41:33,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,4.1,0,,,hacs_20261211_2207,89
+2026-12-11 23:41:43,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,4.2,0,,,hacs_20261211_2207,90
+2026-12-11 23:41:55,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,4.8,0,12.0,,hacs_20261211_2207,91
+2026-12-12 00:13:36,pick up the black cube and place it in between the cups,data/dp/franka6_ft_isaac/20261202175813/models/model_epoch_100.pth,HACS,none,,3.2,0,,,hacs_20261212_0013,0
+2026-12-12 00:13:58,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.4,0,,,hacs_20261212_0013,1
+2026-12-12 00:14:17,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,4.1,0,,,hacs_20261212_0013,2
+2026-12-12 00:15:00,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,3.1,0,,,hacs_20261212_0013,3
+2026-12-12 00:15:13,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.1,0,,,hacs_20261212_0013,4
+2026-12-12 00:15:22,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.5,0,,,hacs_20261212_0013,5
+2026-12-12 00:15:38,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,3.6,0,,,hacs_20261212_0013,6
+2026-12-12 00:16:18,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/60000.pt,HACS,none,,4.5,0,,,hacs_20261212_0013,7
+2026-12-12 00:16:34,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,2.2,0,,,hacs_20261212_0013,8
+2026-12-12 00:16:49,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,1.8,0,,,hacs_20261212_0013,9
+2026-12-12 00:16:55,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.7,0,,,hacs_20261212_0013,10
+2026-12-12 00:17:03,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.5,0,,,hacs_20261212_0013,11
+2026-12-12 00:17:17,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,3.3,0,,,hacs_20261212_0013,12
+2026-12-12 00:17:29,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,3.9,0,,,hacs_20261212_0013,13
+2026-12-12 00:17:45,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,static,,6.3,0,15.5,,hacs_20261212_0013,14
+2026-12-12 00:17:51,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,2.1,0,,,hacs_20261212_0013,15
+2026-12-12 00:18:01,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,static,,6.0,0,15.5,,hacs_20261212_0013,16
+2026-12-12 00:18:15,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,8.8,0,,,hacs_20261212_0013,17
+2026-12-12 00:18:29,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,2.6,0,,,hacs_20261212_0013,18
+2026-12-12 00:18:43,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,3.5,0,,,hacs_20261212_0013,19
+2026-12-12 00:19:02,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.1,0,,,hacs_20261212_0013,20
+2026-12-12 00:19:27,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,17.9,2,contact,,hacs_20261212_0013,21
+2026-12-12 00:20:07,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,29.6,0,3.3,,hacs_20261212_0013,22
+2026-12-12 00:20:38,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,5.0,0,9.1,,hacs_20261212_0013,23
+2026-12-12 00:21:53,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,4.7,0,,,hacs_20261212_0013,24
+2026-12-12 00:22:09,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,7.9,0,9.1,,hacs_20261212_0013,25
+2026-12-12 00:22:31,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,16.2,1,1.4,,hacs_20261212_0013,26
+2026-12-12 00:22:46,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,4.0,0,9.1,,hacs_20261212_0013,27
+2026-12-12 00:23:02,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,2.5,0,,,hacs_20261212_0013,28
+2026-12-12 00:23:17,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.0,0,,,hacs_20261212_0013,29
+2026-12-12 00:23:29,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.0,0,,,hacs_20261212_0013,30
+2026-12-12 00:23:43,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,6.2,0,9.1,,hacs_20261212_0013,31
+2026-12-12 00:23:55,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,5.1,0,9.1,,hacs_20261212_0013,32
+2026-12-12 00:24:12,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,5.7,0,9.1,,hacs_20261212_0013,33
+2026-12-12 00:24:21,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,1.2,0,,,hacs_20261212_0013,34
+2026-12-12 00:24:28,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.0,0,,,hacs_20261212_0013,35
+2026-12-12 00:24:32,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,1.0,0,,,hacs_20261212_0013,36
+2026-12-12 00:24:39,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,1.2,0,,,hacs_20261212_0013,37
+2026-12-12 00:24:46,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,1.7,0,,,hacs_20261212_0013,38
+2026-12-12 00:25:08,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch/snapshot/100000.pt,HACS,none,,3.3,0,,,hacs_20261212_0013,39
+2026-12-12 00:29:24,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,2.3,0,,,hacs_20261212_0028,0
+2026-12-12 00:38:25,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,2.1,0,,,hacs_20261212_0037,0
+2026-12-12 00:38:41,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,3.1,0,,,hacs_20261212_0037,1
+2026-12-12 00:38:55,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,3.9,0,,,hacs_20261212_0037,2
+2026-12-12 00:39:14,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.8,0,,,hacs_20261212_0037,3
+2026-12-12 00:39:26,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,4.9,0,,,hacs_20261212_0037,4
+2026-12-12 00:39:38,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.7,0,,,hacs_20261212_0037,5
+2026-12-12 00:39:52,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,7.5,0,,,hacs_20261212_0037,6
+2026-12-12 00:40:04,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,6.3,0,,,hacs_20261212_0037,7
+2026-12-12 00:40:25,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,6.8,0,,,hacs_20261212_0037,8
+2026-12-12 00:40:38,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,7.0,0,,,hacs_20261212_0037,9
+2026-12-12 00:40:52,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,1.8,0,4.6,,hacs_20261212_0037,10
+2026-12-12 00:41:12,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,6.7,0,3.0,,hacs_20261212_0037,11
+2026-12-12 00:41:57,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,22.1,4,1.2,,hacs_20261212_0037,12
+2026-12-12 00:42:41,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,9.7,0,5.0,,hacs_20261212_0037,13
+2026-12-12 00:42:56,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,8.7,0,4.3,,hacs_20261212_0037,14
+2026-12-12 00:43:13,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,6.4,0,,,hacs_20261212_0037,15
+2026-12-12 00:43:33,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,6.8,0,,,hacs_20261212_0037,16
+2026-12-12 00:43:45,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,2.1,0,,,hacs_20261212_0037,17
+2026-12-12 00:44:02,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,14.1,0,,,hacs_20261212_0037,18
+2026-12-12 00:44:16,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,2.5,0,,,hacs_20261212_0037,19
+2026-12-12 00:44:36,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.2,0,,,hacs_20261212_0037,20
+2026-12-12 00:44:51,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,4.8,0,,,hacs_20261212_0037,21
+2026-12-12 00:45:26,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,5.1,0,,,hacs_20261212_0037,22
+2026-12-12 00:45:41,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.7,0,,,hacs_20261212_0037,23
+2026-12-12 00:46:11,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.8,0,,,hacs_20261212_0037,24
+2026-12-12 00:46:22,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,2.0,0,,,hacs_20261212_0037,25
+2026-12-12 00:46:29,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,1.6,0,,,hacs_20261212_0037,26
+2026-12-12 00:46:42,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,6.3,0,,,hacs_20261212_0037,27
+2026-12-12 00:46:58,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch/snapshot/100000.pt,HACS,none,,6.3,0,,,hacs_20261212_0037,28
+2026-12-12 00:47:11,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,3.1,0,,,hacs_20261212_0037,29
+2026-12-12 00:47:50,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,3.5,0,,,hacs_20261212_0037,30
+2026-12-12 00:48:44,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.7,0,,,hacs_20261212_0037,31
+2026-12-12 00:49:02,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,9.5,0,4.7,,hacs_20261212_0037,32
+2026-12-12 00:49:12,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,1.0,0,,,hacs_20261212_0037,33
+2026-12-12 00:49:19,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,3.3,0,4.7,,hacs_20261212_0037,34
+2026-12-12 00:49:31,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,4.1,0,4.5,,hacs_20261212_0037,35
+2026-12-12 00:49:46,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,8.6,0,,,hacs_20261212_0037,36
+2026-12-12 00:50:00,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,3.4,0,,,hacs_20261212_0037,37
+2026-12-12 00:50:11,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,5.6,0,,,hacs_20261212_0037,38
+2026-12-12 00:51:02,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,29.9,0,5.0,,hacs_20261212_0037,39
+2026-12-12 00:51:27,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,16.7,1,1.9,,hacs_20261212_0037,40
+2026-12-12 00:52:41,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,36.0,4,contact,,hacs_20261212_0037,41
+2026-12-12 00:53:36,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,6.7,0,12.1,,hacs_20261212_0037,42
+2026-12-12 00:53:51,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,3.0,0,,,hacs_20261212_0037,43
+2026-12-12 00:54:01,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,5.4,0,,,hacs_20261212_0037,44
+2026-12-12 00:54:13,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,2.4,0,,,hacs_20261212_0037,45
+2026-12-12 00:55:16,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.0,0,,,hacs_20261212_0037,46
+2026-12-12 00:55:30,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,3.5,0,,,hacs_20261212_0037,47
+2026-12-12 00:55:43,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.3,0,,,hacs_20261212_0037,48
+2026-12-12 00:55:58,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.2,0,,,hacs_20261212_0037,49
+2026-12-12 00:56:14,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,5.4,0,,,hacs_20261212_0037,50
+2026-12-12 00:56:46,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,20.9,2,1.0,,hacs_20261212_0037,51
+2026-12-12 00:57:20,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,1.3,0,,,hacs_20261212_0037,52
+2026-12-12 00:57:31,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,5.1,0,,,hacs_20261212_0037,53
+2026-12-12 00:57:43,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,2.2,0,,,hacs_20261212_0037,54
+2026-12-12 00:57:51,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,1.4,0,,,hacs_20261212_0037,55
+2026-12-12 00:58:02,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,4.5,0,,,hacs_20261212_0037,56
+2026-12-12 00:58:16,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,4.0,0,,,hacs_20261212_0037,57
+2026-12-12 01:51:30,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.2,0,,,hacs_20261212_0142,0
+2026-12-12 01:59:15,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.0,0,,,hacs_20261212_0158,0
+2026-12-12 01:59:26,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,5.4,0,,,hacs_20261212_0158,1
+2026-12-12 01:59:43,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,5.0,0,,,hacs_20261212_0158,2
+2026-12-12 02:00:13,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,8.6,0,3.4,,hacs_20261212_0158,3
+2026-12-12 02:01:11,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.1,0,,,hacs_20261212_0158,4
+2026-12-12 02:01:32,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,14.4,0,,,hacs_20261212_0158,5
+2026-12-12 02:01:53,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150/snapshot/100000.pt,HACS,none,,4.0,0,,,hacs_20261212_0158,6
+2026-12-12 02:02:11,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch/snapshot/100000.pt,HACS,none,,3.8,0,,,hacs_20261212_0158,7
+2026-12-12 02:02:27,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,5.9,0,,,hacs_20261212_0158,8
+2026-12-12 02:02:47,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,3.3,0,,,hacs_20261212_0158,9
+2026-12-12 02:03:03,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,2.3,0,,,hacs_20261212_0158,10
+2026-12-12 02:03:27,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,14.0,0,,,hacs_20261212_0158,11
+2026-12-12 02:03:41,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,1.9,0,,,hacs_20261212_0158,12
+2026-12-12 02:03:50,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.8,0,,,hacs_20261212_0158,13
+2026-12-12 02:04:10,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,13.9,0,,,hacs_20261212_0158,14
+2026-12-12 02:05:04,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.1,0,,,hacs_20261212_0158,15
+2026-12-12 02:05:14,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.4,0,,,hacs_20261212_0158,16
+2026-12-12 02:05:22,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.7,0,,,hacs_20261212_0158,17
+2026-12-12 02:05:30,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.9,0,,,hacs_20261212_0158,18
+2026-12-12 02:05:46,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.5,0,,,hacs_20261212_0158,19
+2026-12-12 02:06:26,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,34.6,0,,,hacs_20261212_0158,20
+2026-12-12 02:07:06,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,16.4,0,,,hacs_20261212_0158,21
+2026-12-12 02:07:38,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,17.5,0,,,hacs_20261212_0158,22
+2026-12-12 02:08:19,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.0,0,,,hacs_20261212_0158,23
+2026-12-12 02:08:27,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.5,0,,,hacs_20261212_0158,24
+2026-12-12 02:08:41,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,7.8,0,,,hacs_20261212_0158,25
+2026-12-12 02:09:12,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,21.5,0,,,hacs_20261212_0158,26
+2026-12-12 02:09:34,pick up the black cube and place it in between the cups,data/baku/baku_6task_scratch/snapshot/100000.pt,HACS,none,,3.6,0,,,hacs_20261212_0158,27
+2026-12-12 02:09:53,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150/snapshot/100000.pt,HACS,none,,7.3,0,,,hacs_20261212_0158,28
+2026-12-12 02:10:46,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.6,0,,,hacs_20261212_0158,29
+2026-12-12 02:11:46,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,8.0,0,,,hacs_20261212_0158,30
+2026-12-12 02:11:56,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.5,0,,,hacs_20261212_0158,31
+2026-12-12 02:12:12,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,1.7,0,,,hacs_20261212_0158,32
+2026-12-12 02:12:25,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,2.2,0,,,hacs_20261212_0158,33
+2026-12-12 02:12:41,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.7,0,,,hacs_20261212_0158,34
+2026-12-12 02:13:17,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,21.9,0,,,hacs_20261212_0158,35
+2026-12-12 02:14:30,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.4,0,,,hacs_20261212_0158,36
+2026-12-12 02:14:40,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,3.5,0,,,hacs_20261212_0158,37
+2026-12-12 02:14:53,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,6.6,0,,,hacs_20261212_0158,38
+2026-12-12 02:15:28,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,27.8,0,,,hacs_20261212_0158,39
+2026-12-12 02:15:48,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,9.7,1,3.2,,hacs_20261212_0158,40
+2026-12-12 02:16:34,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,37.2,1,1.4,,hacs_20261212_0158,41
+2026-12-12 02:17:35,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,2.1,0,,,hacs_20261212_0158,42
+2026-12-12 02:17:46,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,3.3,0,,,hacs_20261212_0158,43
+2026-12-12 02:17:57,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,2.2,0,,,hacs_20261212_0158,44
+2026-12-12 02:18:17,slide the red cup into the roll,data/baku/baku_6task_libero150/snapshot/100000.pt,HACS,none,,10.2,0,,,hacs_20261212_0158,45
+2026-12-12 02:19:12,slide the red cup into the roll,data/baku/baku_6task_scratch/snapshot/100000.pt,HACS,none,,5.9,0,,,hacs_20261212_0158,46
+2026-12-12 02:20:13,stack the grey cube on top of the black one,data/baku/baku_6task_scratch/snapshot/100000.pt,HACS,none,,10.9,0,,,hacs_20261212_0158,47
+2026-12-12 02:20:33,stack the grey cube on top of the black one,data/baku/baku_6task_libero150/snapshot/100000.pt,HACS,none,,3.5,0,,,hacs_20261212_0158,48
+2026-12-12 02:20:43,stack the grey cube on top of the black one,data/baku/baku_6task_libero150/snapshot/100000.pt,HACS,none,,4.2,0,,,hacs_20261212_0158,49
+2026-12-12 02:21:01,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,6.5,0,,,hacs_20261212_0158,50
+2026-12-12 02:21:11,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.4,0,,,hacs_20261212_0158,51
+2026-12-12 02:21:24,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,2.1,0,,,hacs_20261212_0158,52
+2026-12-12 02:21:43,stack the grey cube on top of the black one,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,5.3,0,,,hacs_20261212_0158,53
+2026-12-12 02:21:57,stack the grey cube on top of the black one,data/baku/baku_6task_scratch_q16/snapshot/60000.pt,HACS,none,,3.6,0,,,hacs_20261212_0158,54
+2026-12-12 02:22:16,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,6.4,0,,,hacs_20261212_0158,55
+2026-12-12 02:23:05,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.3,0,,,hacs_20261212_0158,56
+2026-12-12 02:23:24,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,7.9,0,,,hacs_20261212_0158,57
+2026-12-12 02:23:58,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,26.1,0,,,hacs_20261212_0158,58
+2026-12-12 02:24:12,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,8.2,0,,,hacs_20261212_0158,59
+2026-12-12 02:24:23,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,3.4,0,,,hacs_20261212_0158,60
+2026-12-12 02:24:44,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,15.3,0,,,hacs_20261212_0158,61
+2026-12-12 02:26:27,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,27.4,0,,,hacs_20261212_0158,62
+2026-12-12 02:27:44,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,31.3,3,1.0,,hacs_20261212_0158,63
+2026-12-12 02:29:30,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,21.7,8,contact,,hacs_20261212_0158,64
+2026-12-12 02:29:51,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,8.6,0,2.6,,hacs_20261212_0158,65
+2026-12-12 02:30:35,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,28.4,6,contact,,hacs_20261212_0158,66
+2026-12-12 02:31:02,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,13.1,3,contact,,hacs_20261212_0158,67
+2026-12-12 02:31:37,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,24.5,1,0.9,,hacs_20261212_0158,68
+2026-12-12 02:32:34,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,10.9,0,contact,,hacs_20261212_0158,69
+2026-12-12 02:33:13,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,26.7,14,contact,,hacs_20261212_0158,70
+2026-12-12 02:33:33,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,4.9,0,8.7,,hacs_20261212_0158,71
+2026-12-12 02:33:42,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,5.4,0,,,hacs_20261212_0158,72
+2026-12-12 02:34:07,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,20.1,6,0.4,,hacs_20261212_0158,73
+2026-12-12 02:34:46,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,17.1,2,0.4,,hacs_20261212_0158,74
+2026-12-12 02:36:25,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,4.1,0,,,hacs_20261212_0158,77
+2026-12-12 02:37:12,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,2.1,0,,,hacs_20261212_0158,78
+2026-12-12 02:38:19,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,static,,13.1,7,contact,,hacs_20261212_0158,79
+2026-12-12 02:39:59,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,12.9,0,contact,,hacs_20261212_0158,80
+2026-12-12 02:41:17,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,10.7,0,16.8,,hacs_20261212_0158,81
+2026-12-12 02:41:38,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,11.7,0,3.2,,hacs_20261212_0158,82
+2026-12-12 02:42:22,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,29.0,1,2.5,,hacs_20261212_0158,83
+2026-12-12 02:43:41,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,0.5,0,,,hacs_20261212_0158,84
+2026-12-12 02:44:48,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,33.3,2,1.3,,hacs_20261212_0158,85
+2026-12-12 02:46:40,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,28.0,1,2.2,,hacs_20261212_0158,86
+2026-12-12 02:48:01,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,25.4,0,2.3,,hacs_20261212_0158,87
+2026-12-12 02:48:34,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,11.7,0,3.5,,hacs_20261212_0158,88
+2026-12-12 02:51:33,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.0,0,,,hacs_20261212_0158,89
+2026-12-12 02:53:48,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,8.1,0,contact,,hacs_20261212_0158,90
+2026-12-12 03:13:42,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,4.8,0,,,hacs_20261212_0310,0
+2026-12-12 03:17:08,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,7.9,0,,,hacs_20261212_0310,1
+2026-12-12 03:18:08,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,34.2,5,contact,,hacs_20261212_0310,2
+2026-12-12 03:20:28,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,31.1,3,contact,,hacs_20261212_0310,3
+2026-12-12 03:23:10,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,39.3,1,contact,,hacs_20261212_0310,4
+2026-12-12 03:24:54,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,static,,39.6,10,contact,,hacs_20261212_0310,5
+2026-12-12 03:27:36,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,11.8,1,contact,,hacs_20261212_0326,0
+2026-12-12 03:40:31,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,21.2,3,contact,,hacs_20261212_0326,1
+2026-12-12 03:41:17,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.6,0,,,hacs_20261212_0326,2
+2026-12-12 03:44:26,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,8.2,2,contact,,hacs_20261212_0326,3
+2026-12-12 03:45:59,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,15.8,2,contact,,hacs_20261212_0326,4
+2026-12-12 03:46:48,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,34.5,6,contact,,hacs_20261212_0326,5
+2026-12-12 03:47:32,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,31.6,1,contact,,hacs_20261212_0326,6
+2026-12-12 03:48:35,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,45.4,9,contact,,hacs_20261212_0326,7
+2026-12-12 03:50:08,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,52.3,6,contact,,hacs_20261212_0326,8
+2026-12-12 15:41:28,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,3.3,0,,,hacs_20261212_0326,9
+2026-12-12 15:41:51,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,7.0,0,,,hacs_20261212_0326,10
+2026-12-12 15:42:25,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.1,0,,,hacs_20261212_0326,11
+2026-12-12 15:42:46,unstack the grey cube,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,6.6,0,,,hacs_20261212_0326,12
+2026-12-12 15:43:06,unstack the grey cube,data/baku/baku_6task_libero150/snapshot/100000.pt,HACS,none,,7.5,0,,,hacs_20261212_0326,13
+2026-12-12 15:43:24,unstack the grey cube,data/baku/baku_6task_libero150/snapshot/60000.pt,HACS,none,,9.2,0,,,hacs_20261212_0326,14
+2026-12-12 15:43:43,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,9.0,0,,,hacs_20261212_0326,15
+2026-12-12 15:44:01,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,8.2,0,,,hacs_20261212_0326,16
+2026-12-12 15:45:38,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,8.1,0,,,hacs_20261212_0326,17
+2026-12-12 15:45:55,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,2.8,0,5.0,,hacs_20261212_0326,18
+2026-12-12 15:46:19,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,10.1,3,1.2,,hacs_20261212_0326,19
+2026-12-12 16:08:06,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,7.8,0,,,hacs_20261212_1607,0
+2026-12-12 16:08:24,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,9.6,0,,,hacs_20261212_1607,1
+2026-12-12 16:08:40,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,8.8,0,,,hacs_20261212_1607,2
+2026-12-12 16:09:04,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,9.1,0,1.2,,hacs_20261212_1607,3
+2026-12-12 16:10:07,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,11.1,4,1.4,,hacs_20261212_1607,4
+2026-12-12 16:10:30,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,8.4,0,6.3,,hacs_20261212_1607,5
+2026-12-12 16:10:51,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,5.3,0,5.1,,hacs_20261212_1607,6
+2026-12-12 16:11:08,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,2.8,0,3.9,,hacs_20261212_1607,7
+2026-12-12 16:11:14,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,1.1,0,,,hacs_20261212_1607,8
+2026-12-12 16:11:24,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,7.2,0,2.5,,hacs_20261212_1607,9
+2026-12-12 16:11:32,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,static,,2.3,0,2.6,,hacs_20261212_1607,10
+2026-12-12 16:12:26,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,3.6,0,,,hacs_20261212_1607,11
+2026-12-12 16:12:40,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,10.1,0,,,hacs_20261212_1607,12
+2026-12-12 16:12:53,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,6.6,0,,,hacs_20261212_1607,13
+2026-12-12 16:13:03,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,4.2,0,,,hacs_20261212_1607,14
+2026-12-12 16:13:13,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,2.6,0,,,hacs_20261212_1607,15
+2026-12-12 16:13:29,unstack the grey cube,data/baku/baku_6task_libero150/snapshot/100000.pt,HACS,none,,5.2,0,,,hacs_20261212_1607,16
+2026-12-12 16:13:44,unstack the grey cube,data/dp/franka6_ft_isaac/20261202175813/models/model_epoch_100.pth,HACS,none,,6.1,0,,,hacs_20261212_1607,17
+2026-12-12 16:13:57,unstack the grey cube,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,4.1,0,,,hacs_20261212_1607,18
+2026-12-12 16:14:13,unstack the grey cube,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,6.0,0,,,hacs_20261212_1607,19
+2026-12-12 16:14:22,unstack the grey cube,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,3.1,0,,,hacs_20261212_1607,20
+2026-12-12 16:14:35,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,5.0,0,,,hacs_20261212_1607,21
+2026-12-12 16:14:48,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,3.9,0,,,hacs_20261212_1607,22
+2026-12-12 16:15:04,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,1.9,0,,,hacs_20261212_1607,23
+2026-12-12 16:15:16,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,3.2,0,,,hacs_20261212_1607,24
+2026-12-12 16:15:24,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,1.3,0,,,hacs_20261212_1607,25
+2026-12-12 16:15:35,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,1.5,0,,,hacs_20261212_1607,26
+2026-12-12 16:15:54,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,7.3,0,,,hacs_20261212_1607,27
+2026-12-12 16:16:09,unstack the grey cube,data/baku/baku_6task_libero150_q16/snapshot/60000.pt,HACS,none,,9.4,0,,,hacs_20261212_1607,28
+2026-12-12 17:32:37,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/2480.pt,HACS,none,,8.1,0,,,hacs_20261212_1731,0
+2026-12-12 17:33:05,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/2480.pt,HACS,none,,4.2,0,,,hacs_20261212_1731,1
+2026-12-12 17:33:20,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/1240.pt,HACS,none,,3.6,0,,,hacs_20261212_1731,2
+2026-12-12 17:33:38,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,4.5,0,,,hacs_20261212_1731,3
+2026-12-12 17:33:58,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,7.3,0,,,hacs_20261212_1731,4
+2026-12-12 17:34:11,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,2.9,0,,,hacs_20261212_1731,5
+2026-12-12 17:34:16,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,1.6,0,,,hacs_20261212_1731,6
+2026-12-12 17:34:25,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,3.4,0,,,hacs_20261212_1731,7
+2026-12-12 17:34:36,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,6.0,0,,,hacs_20261212_1731,8
+2026-12-12 17:34:47,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,5.7,0,,,hacs_20261212_1731,9
+2026-12-12 17:35:32,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/4960.pt,HACS,none,,6.4,0,,,hacs_20261212_1731,10
+2026-12-12 17:35:42,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/4960.pt,HACS,none,,4.1,0,,,hacs_20261212_1731,11
+2026-12-12 17:35:49,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/4960.pt,HACS,none,,1.4,0,,,hacs_20261212_1731,12
+2026-12-12 17:35:56,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/4960.pt,HACS,none,,3.6,0,,,hacs_20261212_1731,13
+2026-12-12 17:36:08,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,2.4,0,,,hacs_20261212_1731,14
+2026-12-12 17:36:14,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,2.6,0,,,hacs_20261212_1731,15
+2026-12-12 17:36:18,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,1.4,0,,,hacs_20261212_1731,16
+2026-12-12 17:36:27,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,2.8,0,,,hacs_20261212_1731,17
+2026-12-12 17:36:42,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,5.2,0,,,hacs_20261212_1731,18
+2026-12-12 17:36:51,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,3.7,0,,,hacs_20261212_1731,19
+2026-12-12 17:37:39,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,2.6,0,,,hacs_20261212_1731,20
+2026-12-12 17:51:59,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,4.1,0,,,hacs_20261212_1731,21
+2026-12-12 17:52:10,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/6200.pt,HACS,none,,5.3,0,,,hacs_20261212_1731,22
+2026-12-12 17:52:53,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/12400.pt,HACS,none,,6.9,0,,,hacs_20261212_1752,0
+2026-12-12 17:53:06,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/12400.pt,HACS,none,,6.1,0,,,hacs_20261212_1752,1
+2026-12-12 17:53:22,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/11160.pt,HACS,none,,4.6,0,,,hacs_20261212_1752,2
+2026-12-12 17:53:38,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/4960.pt,HACS,none,,4.5,0,,,hacs_20261212_1752,3
+2026-12-12 17:53:55,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/7440.pt,HACS,none,,6.9,0,,,hacs_20261212_1752,4
+2026-12-12 17:54:09,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/8680.pt,HACS,none,,2.8,0,,,hacs_20261212_1752,5
+2026-12-12 17:54:34,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/9920.pt,HACS,none,,4.6,0,,,hacs_20261212_1752,6
+2026-12-12 17:54:50,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/11160.pt,HACS,none,,4.9,0,,,hacs_20261212_1752,7
+2026-12-12 17:55:07,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/12400.pt,HACS,none,,5.1,0,,,hacs_20261212_1752,8
+2026-12-12 18:14:32,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/20000.pt,HACS,none,,5.7,0,,,hacs_20261212_1814,0
+2026-12-12 18:14:56,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,13.0,0,,,hacs_20261212_1814,1
+2026-12-12 18:15:12,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,7.3,0,,,hacs_20261212_1814,2
+2026-12-12 18:15:27,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/12400.pt,HACS,none,,4.8,0,,,hacs_20261212_1814,3
+2026-12-12 18:15:41,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,4.4,0,,,hacs_20261212_1814,4
+2026-12-12 18:15:55,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/20000.pt,HACS,none,,5.2,0,,,hacs_20261212_1814,5
+2026-12-12 18:16:11,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,6.2,0,,,hacs_20261212_1814,6
+2026-12-12 18:16:41,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,8.2,0,,,hacs_20261212_1814,7
+2026-12-12 18:17:06,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,5.7,0,,,hacs_20261212_1814,8
+2026-12-12 18:17:20,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,5.6,0,,,hacs_20261212_1814,9
+2026-12-12 18:17:34,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,5.8,0,,,hacs_20261212_1814,10
+2026-12-12 18:17:44,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,4.6,0,,,hacs_20261212_1814,11
+2026-12-12 18:17:58,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/20000.pt,HACS,none,,4.9,0,,,hacs_20261212_1814,12
+2026-12-12 18:31:41,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/20000.pt,HACS,none,,4.1,0,,,hacs_20261212_1814,13
+2026-12-12 18:31:54,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,4.4,0,,,hacs_20261212_1814,14
+2026-12-12 18:32:12,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/35000.pt,HACS,none,,4.9,0,,,hacs_20261212_1831,0
+2026-12-12 18:32:29,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/40000.pt,HACS,none,,5.6,0,,,hacs_20261212_1831,1
+2026-12-12 19:41:09,unstack the grey cube,data/baku/baku_unstack_q16_224/snapshot/30000.pt,HACS,none,,8.6,0,,,hacs_20261212_1940,0
+2026-12-12 19:41:29,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/30000.pt,HACS,none,,5.3,0,,,hacs_20261212_1940,1
+2026-12-12 19:42:02,unstack the grey cube,data/baku/baku_unstack_q16/snapshot/40000.pt,HACS,none,,5.2,0,,,hacs_20261212_1940,2
+2026-12-12 19:42:15,unstack the grey cube,data/baku/baku_unstack_q16_224/snapshot/20000.pt,HACS,none,,3.6,0,,,hacs_20261212_1940,3
+2026-12-12 19:42:33,unstack the grey cube,data/baku/baku_unstack_q16_224/snapshot/25000.pt,HACS,none,,4.2,0,,,hacs_20261212_1940,4
+2026-12-12 19:45:52,unstack the grey cube,data/baku/baku_unstack80_q16/snapshot/15000.pt,HACS,none,,12.5,0,,,hacs_20261212_1945,0
+2026-12-12 19:46:09,unstack the grey cube,data/baku/baku_unstack80_q16/snapshot/15000.pt,HACS,none,,10.1,0,,,hacs_20261212_1945,1
+2026-12-12 20:09:46,unstack the grey cube,data/baku/baku_unstack80_q16/snapshot/30000.pt,HACS,none,,10.0,0,,,hacs_20261212_2009,0
+2026-12-12 20:10:10,unstack the grey cube,data/baku/baku_unstack80_q16/snapshot/30000.pt,HACS,none,,15.6,0,,,hacs_20261212_2009,1
+2026-12-12 20:10:31,unstack the grey cube,data/baku/baku_unstack80_q16/snapshot/40000.pt,HACS,none,,10.5,0,,,hacs_20261212_2009,2
+2026-12-12 20:10:48,unstack the grey cube,data/baku/baku_unstack80_q16/snapshot/40000.pt,HACS,none,,11.0,0,,,hacs_20261212_2009,3
+2026-12-12 20:11:13,unstack the grey cube,data/baku/baku_unstack80_q16/snapshot/20000.pt,HACS,none,,12.1,0,,,hacs_20261212_2009,4
+2026-12-12 20:11:29,unstack the grey cube,data/baku/baku_unstack80_q16/snapshot/20000.pt,HACS,none,,10.2,0,,,hacs_20261212_2009,5
+2026-12-12 23:42:36,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,none,,28.4,0,,,hacs_20261212_2340,0
+2026-12-12 23:43:18,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,none,,32.5,0,,,hacs_20261212_2340,1
+2026-12-12 23:44:51,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,none,,37.3,0,,,hacs_20261212_2340,2
+2026-12-12 23:47:46,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,48.9,7,1.0,,hacs_20261212_2340,3
+2026-12-12 23:48:57,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,8.0,3,contact,,hacs_20261212_2340,4
+2026-12-12 23:50:39,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,50.5,9,contact,,hacs_20261212_2340,5
+2026-12-12 23:53:38,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,40.5,3,1.1,,hacs_20261212_2340,8
+2026-12-12 23:55:17,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,50.9,9,contact,,hacs_20261212_2340,9
+2026-12-12 23:58:44,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,60.1,15,contact,,hacs_20261212_2340,12
+2026-12-13 00:03:44,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,37.4,5,contact,,hacs_20261212_2340,13
+2026-12-13 00:06:11,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,52.0,10,0.9,,hacs_20261212_2340,14
+2026-12-13 00:07:05,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,14.8,1,4.0,,hacs_20261212_2340,15
+2026-12-13 00:08:57,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,53.1,4,1.1,,hacs_20261212_2340,16
+2026-12-13 00:13:57,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,44.2,8,contact,,hacs_20261212_2340,17
+2026-12-13 00:26:55,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,35.9,1,4.2,,hacs_20261212_2340,18
+2026-12-13 00:28:31,unstack the grey cube,data/baku/unstack_80demos/snapshot/unstack_80demos_40k.pt,HACS,none,,13.5,0,,,hacs_20261213_0027,0
+2026-12-13 00:29:34,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,none,,27.6,0,,,hacs_20261213_0027,1
+2026-12-13 00:30:08,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,none,,24.8,0,,,hacs_20261213_0027,2
+2026-12-13 00:30:39,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,none,,25.3,0,,,hacs_20261213_0027,3
+2026-12-13 00:31:16,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,none,,28.5,0,,,hacs_20261213_0027,4
+2026-12-13 00:32:09,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,none,,9.7,0,,,hacs_20261213_0027,5
+2026-12-13 00:32:33,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,none,,17.0,0,,,hacs_20261213_0027,6
+2026-12-13 00:32:52,turn on the stove,data/baku/stove/snapshot/stove_30k.pt,HACS,none,,9.1,0,,,hacs_20261213_0027,7
+2026-12-13 00:33:29,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,20.9,0,,,hacs_20261213_0027,8
+2026-12-13 00:34:02,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,23.0,0,,,hacs_20261213_0027,9
+2026-12-13 00:34:35,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,28.1,0,,,hacs_20261213_0027,10
+2026-12-13 00:35:13,turn on the stove,data/baku/baku_6task_scratch_q16/snapshot/100000.pt,HACS,none,,28.9,0,,,hacs_20261213_0027,11
+2026-12-13 00:36:07,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,18.8,0,,,hacs_20261213_0027,12
+2026-12-13 00:36:33,turn on the stove,data/baku/baku_6task_libero150_q16/snapshot/80000.pt,HACS,none,,17.6,0,,,hacs_20261213_0027,13
+2026-12-13 00:37:06,turn on the stove,data/baku/stove/snapshot/stove_20k.pt,HACS,none,,16.7,0,,,hacs_20261213_0027,14
+2026-12-13 14:57:11,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,none,,34.5,0,,,hacs_20261213_1455,0
+2026-12-13 14:58:23,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,none,,37.2,10,contact,,hacs_20261213_1455,1
+2026-12-13 15:00:14,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,none,,60.0,11,contact,,hacs_20261213_1455,2
+2026-12-13 15:02:17,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,38.0,6,contact,,hacs_20261213_1455,3
+2026-12-13 15:03:05,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,18.1,0,7.3,,hacs_20261213_1455,4
+2026-12-13 15:04:43,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,36.8,1,1.9,,hacs_20261213_1455,5
+2026-12-13 15:07:57,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,60.0,10,1.0,,hacs_20261213_1455,6
+2026-12-13 16:05:14,pick up the black cube and place it in between the cups,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,17.7,0,,,hacs_20261213_1603,0
+2026-12-13 16:16:40,stack the grey cube on top of the black one,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,42.3,0,,,hacs_20261213_1612,0
+2026-12-13 16:33:50,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,none,,17.0,0,,,hacs_20261213_1633,0
+2026-12-13 16:37:29,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,none,,35.5,0,,,hacs_20261213_1636,0
+2026-12-13 16:38:08,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,20.8,1,contact,,hacs_20261213_1636,1
+2026-12-13 16:40:31,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,31.4,0,11.6,,hacs_20261213_1636,2
+2026-12-13 16:41:03,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,18.6,0,3.2,,hacs_20261213_1636,3
+2026-12-13 16:42:26,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,45.2,6,1.9,,hacs_20261213_1636,4
+2026-12-13 16:43:19,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,15.5,0,8.1,,hacs_20261213_1636,5
+2026-12-13 16:45:23,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,60.0,4,0.6,,hacs_20261213_1636,6
+2026-12-13 16:47:21,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,16.1,2,contact,,hacs_20261213_1636,7
+2026-12-13 16:47:47,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,13.5,2,contact,,hacs_20261213_1636,8
+2026-12-13 16:48:18,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,14.7,5,contact,,hacs_20261213_1636,9
+2026-12-13 16:49:13,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,16.9,2,1.1,,hacs_20261213_1636,10
+2026-12-13 16:55:14,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,17.5,5,contact,,hacs_20261213_1636,11
+2026-12-13 16:56:41,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,13.4,2,contact,,hacs_20261213_1636,12
+2026-12-13 16:57:08,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,15.1,3,contact,,hacs_20261213_1636,13
+2026-12-13 16:57:57,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,27.6,1,contact,,hacs_20261213_1636,14
+2026-12-13 16:59:00,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,28.8,3,contact,,hacs_20261213_1636,15
+2026-12-13 16:59:27,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,none,,14.5,0,,,hacs_20261213_1636,16
+2026-12-13 17:00:32,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,28.6,1,1.3,,hacs_20261213_1636,17
+2026-12-13 17:00:49,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,5.3,0,13.0,,hacs_20261213_1636,18
+2026-12-13 17:01:27,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,,31.3,1,contact,,hacs_20261213_1636,19
+2026-12-13 17:05:57,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,7.6,0,,,hacs_20261213_1705,0
+2026-12-13 17:08:18,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,15.5,0,,,hacs_20261213_1705,1
+2026-12-13 17:09:11,open the microwave,data/baku/baku_6task_libero150/snapshot/100000.pt,HACS,none,,16.4,0,,,hacs_20261213_1705,2
+2026-12-13 17:09:49,open the microwave,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,16.7,0,,,hacs_20261213_1705,3
+2026-12-13 17:11:09,open the microwave,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,25.0,0,,,hacs_20261213_1705,4
+2026-12-13 17:14:46,open the microwave,data/baku/baku_6task_scratch_q16/snapshot/80000.pt,HACS,none,,21.2,0,,,hacs_20261213_1705,5
+2026-12-13 17:15:28,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,9.3,0,,,hacs_20261213_1705,6
+2026-12-13 17:15:57,open the microwave,data/baku/baku_6task_libero150_q16/snapshot/100000.pt,HACS,none,,9.3,0,,,hacs_20261213_1705,7
+2026-12-13 17:16:54,open the microwave,data/baku/baku_6task_scratch_q16/snapshot/60000.pt,HACS,none,,17.3,0,,,hacs_20261213_1705,8
+2026-12-13 17:18:33,open the microwave,data/baku/baku_6task_scratch_q16/snapshot/60000.pt,HACS,none,,19.7,0,,,hacs_20261213_1705,9
+2026-12-13 17:34:06,open the microwave,data/baku/baku_6task_libero150/snapshot/60000.pt,HACS,static,,23.0,1,contact,,hacs_20261213_1732,0
+2026-12-13 17:35:09,open the microwave,data/baku/baku_6task_libero150/snapshot/60000.pt,HACS,static,,35.6,3,contact,,hacs_20261213_1732,1
+2026-12-13 17:39:00,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,none,,21.3,0,,,hacs_20261213_1732,2
+2026-12-13 17:39:32,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,none,,20.6,0,,,hacs_20261213_1732,3
+2026-12-13 17:40:06,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,none,,17.1,0,,,hacs_20261213_1732,4
+2026-12-13 17:41:15,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,static,,24.1,0,7.0,,hacs_20261213_1732,5
+2026-12-13 17:43:13,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,none,,27.2,0,,,hacs_20261213_1741,0
+2026-12-13 17:44:06,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,17.7,1,contact,,hacs_20261213_1741,1
+2026-12-13 17:44:47,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,22.6,2,contact,,hacs_20261213_1741,2
+2026-12-13 17:45:01,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,4.8,0,3.5,,hacs_20261213_1741,3
+2026-12-13 17:45:47,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,39.1,3,0.3,,hacs_20261213_1741,4
+2026-12-13 17:46:18,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,13.7,0,3.8,,hacs_20261213_1741,5
+2026-12-13 17:47:00,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,21.8,4,contact,,hacs_20261213_1741,6
+2026-12-13 17:48:17,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,29.4,1,contact,,hacs_20261213_1741,7
+2026-12-13 17:49:37,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,,28.9,0,0.7,,hacs_20261213_1741,8

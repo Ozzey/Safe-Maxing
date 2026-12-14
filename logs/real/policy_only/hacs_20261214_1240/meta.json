@@ -1,0 +1,7 @@
+{
+ "task": "real_turn_on_the_stove",
+ "method": "native",
+ "moving": false,
+ "started": "2026-12-14 12:40:57",
+ "trained_checkpoint": "data/baku/stove/snapshot/stove_40k.pt"
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hacs"
+version = "1.0.0"
+description = "HACS: a whole-arm safety layer for robot policies with cuRobo or HERMES detours, in simulation and on the real FR3"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+hacs = "hacs.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hacs*", "hermes*"]
+
+[tool.setuptools.package-data]
+hacs = ["core/assets/*", "sim/assets/*", "real/assets/*"]

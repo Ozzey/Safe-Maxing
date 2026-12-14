@@ -1,0 +1,7 @@
+{
+ "task": "real_pick_up_the_black_cube_and_place_it_in_between_the_cups",
+ "method": "hacs",
+ "moving": false,
+ "started": "2026-12-14 12:54:24",
+ "trained_checkpoint": "data/baku/cube_cups/snapshot/cube_cups_40k.pt"
+}

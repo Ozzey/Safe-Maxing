@@ -1,0 +1,40 @@
+time,task,policy,method,obstacle,outcome,duration_s,detours,closest_cm,note,run,episode
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,23.6,8,1.06,,hacs_20261214_1248,0
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,25.7,12,1.08,,hacs_20261214_1248,1
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,21.8,3,1.23,,hacs_20261214_1248,2
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,15.7,1,1.18,,hacs_20261214_1248,3
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,45.1,10,1.0,,hacs_20261214_1248,4
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,24.7,7,1.07,,hacs_20261214_1248,5
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,20.5,1,1.03,,hacs_20261214_1248,6
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,22.2,2,1.25,,hacs_20261214_1248,7
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,22.8,4,1.06,,hacs_20261214_1248,8
+2026-12-14 12:48:46,stack the grey cube on top of the black one,data/baku/stack/snapshot/stack_40k.pt,HACS,static,success,18.7,2,1.18,,hacs_20261214_1248,9
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,static,success,14.2,8,1.12,,hacs_20261214_1240,0
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,static,success,9.6,2,1.38,,hacs_20261214_1240,1
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,static,success,10.5,4,1.02,,hacs_20261214_1240,2
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,static,success,12.3,7,1.29,,hacs_20261214_1240,3
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,static,success,9.1,2,1.23,,hacs_20261214_1240,4
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,static,success,15.8,8,1.03,,hacs_20261214_1240,5
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,static,success,16.7,10,1.02,,hacs_20261214_1240,6
+2026-12-14 12:40:57,turn on the stove,data/baku/stove/snapshot/stove_40k.pt,HACS,static,success,11.0,2,1.09,,hacs_20261214_1240,7
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,26.7,2,1.1,,hacs_20261214_1254,0
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,23.9,5,1.04,,hacs_20261214_1254,1
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,23.2,2,1.02,,hacs_20261214_1254,2
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,37.9,13,1.03,,hacs_20261214_1254,3
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,47.4,10,1.0,,hacs_20261214_1254,4
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,27.7,9,1.02,,hacs_20261214_1254,5
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,21.7,2,1.41,,hacs_20261214_1254,6
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,22.9,2,1.22,,hacs_20261214_1254,7
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,23.9,5,1.13,,hacs_20261214_1254,8
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,21.8,3,contact,,hacs_20261214_1254,9
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,21.0,2,1.2,,hacs_20261214_1254,10
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,22.8,2,1.19,,hacs_20261214_1254,11
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,22.5,3,1.18,,hacs_20261214_1254,12
+2026-12-14 12:54:24,pick up the black cube and place it in between the cups,data/baku/cube_cups/snapshot/cube_cups_40k.pt,HACS,static,success,27.1,9,1.12,,hacs_20261214_1254,13
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,HACS,static,success,17.8,2,1.13,,hacs_20261214_1246,0
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,HACS,static,success,18.6,2,1.34,,hacs_20261214_1246,1
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,HACS,static,success,16.6,2,1.11,,hacs_20261214_1246,2
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,HACS,static,failed,23.0,2,1.33,,hacs_20261214_1246,3
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,HACS,static,failed,13.3,7,1.15,"RuntimeError('sm_franka_server stopped the arm: stopping, fault joint_velocity (misses 2)')",hacs_20261214_1246,4
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,HACS,static,success,16.8,2,1.02,,hacs_20261214_1246,5
+2026-12-14 12:46:22,open the microwave,data/baku/microwave/snapshot/microwave_40k.pt,HACS,static,success,19.0,3,1.09,,hacs_20261214_1246,6

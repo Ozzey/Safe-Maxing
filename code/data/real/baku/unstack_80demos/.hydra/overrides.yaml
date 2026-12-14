@@ -1,0 +1,9 @@
+- root_dir=/path/to/BAKU-franka/
+- dataloader.bc_dataset.path=/path/to/BAKU-franka/expert_demos/franka_unstack80
+- dataloader.bc_dataset.normalization=libero
+- suite.task.tasks=[unstack_the_grey_cube]
+- suite.num_train_steps=30001
+- suite.save_every_steps=5000
+- init_from=/path/to/BAKU-franka/q16/100000.pt
+- init_action_head=true
+- num_queries=16

@@ -1,0 +1,73 @@
+{
+ "success": true,
+ "time_s": 15.0,
+ "min_clearance_m": -0.016200000000000003,
+ "late_commands": 2,
+ "method": {
+  "detours": 0,
+  "holds": 0,
+  "guard_stops": 0
+ },
+ "ended": "success",
+ "k": 2,
+ "note": "",
+ "obstacle": "static",
+ "obstacle_box": {
+  "pos": [
+   0.31,
+   -0.27,
+   0.3409
+  ],
+  "half": [
+   0.04,
+   0.04,
+   0.04
+  ]
+ },
+ "scene": [
+  {
+   "kind": "real",
+   "note": "",
+   "obstacle": "static",
+   "objects": [
+    {
+     "name": "microwave (handle at the mark)",
+     "pos": [
+      0.5252,
+      0.2852,
+      0.1377
+     ],
+     "half": [
+      0.1071,
+      0.16,
+      0.15
+     ],
+     "mark": [
+      0.4481,
+      0.1252,
+      0.1224
+     ]
+    },
+    {
+     "name": "door swing",
+     "pos": [
+      0.5661,
+      0.0263,
+      0.1377
+     ],
+     "half": [
+      0.168,
+      0.1591,
+      0.15
+     ],
+     "mark": null,
+     "region": true
+    }
+   ]
+  }
+ ],
+ "policy": "data/baku/microwave/snapshot/microwave_40k.pt",
+ "key_error_cm": 0.22,
+ "detour_object_gap_cm": null,
+ "trained_checkpoint": "data/baku/microwave/snapshot/microwave_40k.pt"
+}

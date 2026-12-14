@@ -1,0 +1,113 @@
+root_dir: /path/to/BAKU-franka/
+seed: 2
+device: cuda
+save_video: false
+save_train_video: false
+use_tb: true
+batch_size: 64
+obs_type: pixels
+num_demos_per_task: 1000
+demo_offset: 0
+encoder_type: resnet
+policy_type: gpt
+policy_head: vqbet
+use_proprio: false
+use_language: true
+use_actions: false
+prompt: text
+eval: false
+experiment: train
+experiment_label: ${policy_head}
+init_from: /path/to/BAKU/baku/exp_local/libero_resnet_train/1116_202454_resnet_libero_10_vqbet_seed_2/snapshot/150000.pt
+init_action_head: false
+temporal_agg: true
+num_queries: 16
+expert_dataset: ${dataloader.bc_dataset}
+load_bc: false
+bc_weight: null
+agent:
+  _target_: agent.baku.BCAgent
+  obs_shape: ???
+  action_shape: ???
+  device: ${device}
+  lr: 0.0001
+  hidden_dim: ${suite.hidden_dim}
+  stddev_schedule: 0.1
+  stddev_clip: 0.3
+  use_tb: ${use_tb}
+  augment: true
+  obs_type: ${obs_type}
+  encoder_type: ${encoder_type}
+  policy_type: ${policy_type}
+  policy_head: ${policy_head}
+  pixel_keys: ${suite.pixel_keys}
+  proprio_key: ${suite.proprio_key}
+  feature_key: ${suite.feature_key}
+  use_proprio: ${use_proprio}
+  train_encoder: true
+  norm: false
+  history: ${suite.history}
+  history_len: ${suite.history_len}
+  eval_history_len: ${suite.eval_history_len}
+  separate_encoders: false
+  temporal_agg: ${temporal_agg}
+  max_episode_len: ${suite.task_make_fn.max_episode_len}
+  num_queries: ${num_queries}
+  use_language: ${use_language}
+  prompt: ${prompt}
+  film: true
+suite:
+  suite: franka_teleop
+  name: franka_teleop
+  frame_stack: 1
+  action_repeat: 1
+  discount: 0.99
+  hidden_dim: 256
+  num_train_steps: 100001
+  log_every_steps: 500
+  save_every_steps: 10000
+  history: false
+  history_len: 10
+  eval_every_steps: 1000000000
+  num_eval_episodes: 1
+  eval_history_len: 5
+  pixel_keys:
+  - pixels
+  - pixels_egocentric
+  proprio_key: proprioceptive
+  feature_key: features
+  save_snapshot: true
+  task_make_fn:
+    _target_: suite.franka_teleop.make
+    dataset_path: ${dataloader.bc_dataset.path}
+    tasks: ${suite.task.tasks}
+    pixel_keys: ${suite.pixel_keys}
+    height: ${dataloader.bc_dataset.img_size}
+    width: ${dataloader.bc_dataset.img_size}
+    max_episode_len: ???
+    max_state_dim: ???
+    seed: ${seed}
+    eval: ${eval}
+  task:
+    suite: franka_teleop
+    tasks: []
+dataloader:
+  bc_dataset:
+    _target_: read_data.franka_teleop.BCDataset
+    path: /path/to/BAKU-franka/expert_demos/franka_6task
+    tasks: ${suite.task.tasks}
+    num_demos_per_task: ${num_demos_per_task}
+    demo_offset: ${demo_offset}
+    obs_type: ${obs_type}
+    history: ${suite.history}
+    history_len: ${suite.history_len}
+    prompt: ${prompt}
+    temporal_agg: ${temporal_agg}
+    num_queries: ${num_queries}
+    img_size: 128
+    pixel_keys: ${suite.pixel_keys}
+    action_key: actions
+    normalization: libero
+    norm_percentile: 99.5
+    augment: true
+    store_actions: true

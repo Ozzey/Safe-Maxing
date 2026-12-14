@@ -1,0 +1,3 @@
+- dataloader.bc_dataset.path=/path/to/BAKU-franka/expert_demos/franka_6task
+- dataloader.bc_dataset.normalization=libero
+- suite.num_train_steps=100001

@@ -1,0 +1,17 @@
+# The robot cell's cameras, read by bridge/cameras.launch.py (the RealSense drivers). Edit and restart hacs real side.
+
+# Both RealSense D435i. The name becomes the topic namespace /cameras/<name>/... (the bridge: --static cam_2, --wrist
+# cam_1).
+cameras:
+  - name: cam_1
+    serial: "939622075305"
+  - name: cam_2
+    serial: "337122071258"
+
+camera:
+  width: 640
+  height: 480
+  fps: 30
+  depth: true          # depth aligned to color
+  imu: false           # D435i gyro + accelerometer
+  initial_reset: true  # hardware-reset the cameras at start (clears a stuck stream; adds a few seconds)

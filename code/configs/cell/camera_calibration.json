@@ -1,0 +1,290 @@
+{
+ "session": "franka_calibration/20261116_160720",
+ "tag_id": 0,
+ "snapshots_used": 16,
+ "target": "ChArUco 5x7 squares, DICT_4X4_50, square 33.7 mm, marker 25.0 mm",
+ "hand_eye_method": "park",
+ "frames": {
+  "base": "robot base (libfranka O)",
+  "ee": "libfranka EE frame (O_T_EE)",
+  "camera": "optical: x right, y down, z forward"
+ },
+ "T_ee_cam_cam_1": [
+  [
+   0.007459410173800432,
+   -0.9097233202915382,
+   -0.4151479708701432,
+   0.06212439594922997
+  ],
+  [
+   0.9999709656202328,
+   0.006139642971497591,
+   0.0045136128236151485,
+   -0.003942497673859905
+  ],
+  [
+   -0.0015572785229252054,
+   -0.41516958619571454,
+   0.9097427051544194,
+   -0.07828361900716498
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "T_base_tag": [
+  [
+   -0.998954300706037,
+   -0.03301121561237854,
+   0.03163170473918381,
+   0.7505496227278964
+  ],
+  [
+   -0.03367988640028907,
+   0.9992152718668266,
+   -0.020844800794611214,
+   -0.11100499685537404
+  ],
+  [
+   -0.030918770237146866,
+   -0.021888355623399948,
+   -0.9992822071542781,
+   0.02840651717703798
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "intrinsics": {
+  "cam_1": {
+   "K": [
+    [
+     614.8515625,
+     0.0,
+     322.1319885253906
+    ],
+    [
+     0.0,
+     615.16162109375,
+     243.16213989257812
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "width": 640,
+   "height": 480,
+   "distortion": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "depth_scale": 0.0010000000474974513
+  },
+  "cam_2": {
+   "K": [
+    [
+     606.27197265625,
+     0.0,
+     324.6954040527344
+    ],
+    [
+     0.0,
+     606.0158081054688,
+     245.3185272216797
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "width": 640,
+   "height": 480,
+   "distortion": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "depth_scale": 0.0010000000474974513
+  }
+ },
+ "stats": {
+  "hand_eye_methods_vs_chosen_mm_deg": {
+   "park": [
+    0.0,
+    0.0
+   ],
+   "tsai": [
+    0.98,
+    0.196
+   ],
+   "daniilidis": [
+    0.78,
+    0.082
+   ],
+   "horaud": [
+    0.03,
+    0.029
+   ]
+  },
+  "tag_spread_mm_median": 8.19825711254615,
+  "tag_spread_mm_max": 16.81446542243471,
+  "tag_spread_deg_median": 0.7467304430709689,
+  "tag_spread_deg_max": 3.8411404397077096,
+  "wrist_reprojection_px_median": 10.201460721172086,
+  "orientation_span_deg": 171.0,
+  "static_snapshots": 16,
+  "static_tag_distance_m": 0.83036842829973,
+  "static_tag_spread_mm_median": 0.11022445771760789,
+  "static_tag_spread_deg_median": 0.03181557413572845
+ },
+ "per_snapshot": [
+  {
+   "index": 1,
+   "tag_offset_mm": 10.2,
+   "tag_offset_deg": 1.1,
+   "reprojection_px": 13.28
+  },
+  {
+   "index": 2,
+   "tag_offset_mm": 11.7,
+   "tag_offset_deg": 0.76,
+   "reprojection_px": 11.63
+  },
+  {
+   "index": 3,
+   "tag_offset_mm": 11.5,
+   "tag_offset_deg": 0.45,
+   "reprojection_px": 1.76
+  },
+  {
+   "index": 4,
+   "tag_offset_mm": 4.7,
+   "tag_offset_deg": 0.89,
+   "reprojection_px": 3.77
+  },
+  {
+   "index": 5,
+   "tag_offset_mm": 10.7,
+   "tag_offset_deg": 3.84,
+   "reprojection_px": 12.02
+  },
+  {
+   "index": 6,
+   "tag_offset_mm": 9.1,
+   "tag_offset_deg": 1.15,
+   "reprojection_px": 12.49
+  },
+  {
+   "index": 7,
+   "tag_offset_mm": 2.9,
+   "tag_offset_deg": 0.46,
+   "reprojection_px": 2.94
+  },
+  {
+   "index": 8,
+   "tag_offset_mm": 11.4,
+   "tag_offset_deg": 0.65,
+   "reprojection_px": 12.42
+  },
+  {
+   "index": 9,
+   "tag_offset_mm": 5.3,
+   "tag_offset_deg": 0.74,
+   "reprojection_px": 3.94
+  },
+  {
+   "index": 10,
+   "tag_offset_mm": 12.5,
+   "tag_offset_deg": 1.45,
+   "reprojection_px": 14.81
+  },
+  {
+   "index": 11,
+   "tag_offset_mm": 6.5,
+   "tag_offset_deg": 0.43,
+   "reprojection_px": 6.33
+  },
+  {
+   "index": 12,
+   "tag_offset_mm": 7.3,
+   "tag_offset_deg": 0.63,
+   "reprojection_px": 10.17
+  },
+  {
+   "index": 13,
+   "tag_offset_mm": 7.2,
+   "tag_offset_deg": 1.23,
+   "reprojection_px": 8.84
+  },
+  {
+   "index": 14,
+   "tag_offset_mm": 4.6,
+   "tag_offset_deg": 0.41,
+   "reprojection_px": 2.27
+  },
+  {
+   "index": 15,
+   "tag_offset_mm": 16.8,
+   "tag_offset_deg": 0.22,
+   "reprojection_px": 12.67
+  },
+  {
+   "index": 16,
+   "tag_offset_mm": 5.6,
+   "tag_offset_deg": 1.58,
+   "reprojection_px": 10.23
+  }
+ ],
+ "T_base_cam_cam_2": [
+  [
+   0.008763321719110219,
+   0.5505197242996235,
+   -0.834776160027055,
+   1.2191885855169695
+  ],
+  [
+   0.9988489949556314,
+   -0.04418870690719657,
+   -0.018655922866311604,
+   0.08726132435179393
+  ],
+  [
+   -0.047158132581466186,
+   -0.8336518406019005,
+   -0.5502733131749092,
+   0.6845922493809029
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "check_images": [
+  "check_cam_2_0.png",
+  "check_cam_2_1.png",
+  "check_cam_2_2.png",
+  "check_cam_2_3.png"
+ ],
+ "verdict": {
+  "level": "CHECK THE SETUP",
+  "notes": [
+   "snapshots disagree (board 8.2 mm apart, wrist reprojection 10.2 px; good: < 3 mm, < 2 px): check --square-size / --marker-size against a ruler, that the board is flat and did not move, and that the camera mount is tight"
+  ]
+ }
+}

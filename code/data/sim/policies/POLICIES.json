@@ -1,0 +1,12 @@
+{
+ "calvin_dp": {
+  "kind": "dp",
+  "checkpoint": "dp/calvin10_mt/20261120150944/models/model_epoch_70.pth",
+  "note": "robomimic diffusion policy, CALVIN's 10 tasks at 10 Hz (data/sim/dp/calvin10_mt.json), epoch 70: every CALVIN result so far"
+ },
+ "isaac_dp": {
+  "kind": "dp",
+  "checkpoint": "dp/isaac_pose_mt/20261125005623/models/model_epoch_100.pth",
+  "note": "robomimic diffusion policy, our 8 Isaac Lab tasks (data/sim/dp/isaac_pose_mt.json), epoch 100"
+ }
+}
